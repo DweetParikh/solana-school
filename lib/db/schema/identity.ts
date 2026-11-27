@@ -4,6 +4,7 @@
  */
 import { sql } from "drizzle-orm";
 import {
+  bigint,
   boolean,
   check,
   index,
@@ -129,5 +130,7 @@ export const totpSecrets = pgTable("totp_secrets", {
   ...base(),
   userId: userRef().unique(),
   secretEncrypted: text("secret_encrypted").notNull(),
+  /** The last accepted 30-second step, so a code can never be replayed. */
+  lastUsedStep: bigint("last_used_step", { mode: "number" }),
   confirmedAt: timestamptz("confirmed_at"),
 }).enableRLS();

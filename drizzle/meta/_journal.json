@@ -8,6 +8,13 @@
       "when": 1795719510384,
       "tag": "0000_slim_meltdown",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795778648315,
+      "tag": "0001_talented_toad",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { staffPathFrom } from "./admin/path-rules";
 
 /** Blank values in .env files count as "not set". */
 const optional = <T extends z.ZodType>(schema: T) =>
@@ -20,6 +21,10 @@ const schema = z.object({
   AUTH_GOOGLE_ID: optional(z.string()),
   AUTH_GOOGLE_SECRET: optional(z.string()),
   NEXT_PUBLIC_SOLANA_CLUSTER: optional(z.enum(["devnet", "testnet", "mainnet-beta"])),
+  STAFF_PATH: optional(z.string()),
+  ENCRYPTION_KEY: optional(z.string()),
+  SUPABASE_SERVICE_ROLE_KEY: optional(z.string()),
+  SUPABASE_URL: optional(z.url()),
   UPSTASH_REDIS_REST_URL: optional(z.url()),
   UPSTASH_REDIS_REST_TOKEN: optional(z.string()),
 });
@@ -36,6 +41,10 @@ const parsed = schema.parse({
   AUTH_GOOGLE_ID: process.env.AUTH_GOOGLE_ID,
   AUTH_GOOGLE_SECRET: process.env.AUTH_GOOGLE_SECRET,
   NEXT_PUBLIC_SOLANA_CLUSTER: process.env.NEXT_PUBLIC_SOLANA_CLUSTER,
+  STAFF_PATH: process.env.STAFF_PATH,
+  ENCRYPTION_KEY: process.env.ENCRYPTION_KEY,
+  SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
+  SUPABASE_URL: process.env.SUPABASE_URL,
   UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
   UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
 });
@@ -52,6 +61,9 @@ if (secretTooShort) {
 
 export const env = {
   ...parsed,
+  ENCRYPTION_KEY:
+    (parsed.ENCRYPTION_KEY?.length ?? 0) >= MIN_SECRET_LENGTH ? parsed.ENCRYPTION_KEY : undefined,
+  STAFF_PATH: staffPathFrom(parsed.STAFF_PATH),
   AUTH_SECRET: secretTooShort ? undefined : parsed.AUTH_SECRET,
   NEXT_PUBLIC_SOLANA_CLUSTER: parsed.NEXT_PUBLIC_SOLANA_CLUSTER ?? "devnet",
   NEXT_PUBLIC_SITE_URL: parsed.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

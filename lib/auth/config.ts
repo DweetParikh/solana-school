@@ -95,13 +95,15 @@ export function buildAuthConfig(deps: AuthDeps, request?: Request): NextAuthConf
         user.image = identity.image;
         return true;
       },
-      jwt({ token, user }) {
+      jwt({ token, user, account }) {
         if (!user) return token;
         // Keep the cookie minimal: no email, no roles.
-        return { sub: user.id, name: user.name, picture: user.image };
+        // `provider` records how this session began: staff must use GitHub or Google.
+        return { sub: user.id, name: user.name, picture: user.image, provider: account?.provider };
       },
       session({ session, token }) {
         if (token.sub) session.user.id = token.sub;
+        session.provider = typeof token.provider === "string" ? token.provider : undefined;
         return session;
       },
     },

@@ -253,6 +253,22 @@ export const reviews = pgTable(
 ).enableRLS();
 
 // Ops
+/**
+ * Not in SPEC §7, but §6.15 needs it: unpublished changes to content that is already
+ * live and has no publish flag of its own (classes and the homepage).
+ */
+export const contentDrafts = pgTable(
+  "content_drafts",
+  {
+    ...base(),
+    resource: text("resource").notNull(),
+    recordId: text("record_id").notNull(),
+    values: jsonb("values").$type<Record<string, string | string[] | boolean>>().notNull(),
+    authorId: optionalUser("author_id"),
+  },
+  (t) => [unique("content_drafts_unique").on(t.resource, t.recordId)],
+).enableRLS();
+
 export const auditLog = pgTable(
   "audit_log",
   {

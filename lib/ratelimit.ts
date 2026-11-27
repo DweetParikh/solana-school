@@ -8,6 +8,7 @@ const limits = {
   waitlist: { max: 5, windowSeconds: 600 },
   login: { max: 10, windowSeconds: 600 },
   siwsNonce: { max: 20, windowSeconds: 600 },
+  staffCode: { max: 5, windowSeconds: 600 },
 };
 
 const shared =

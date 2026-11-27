@@ -5,12 +5,13 @@ the design references are in `docs/deisgn/`.
 
 ## Status (SPEC §14)
 
-| Phase                                     | State                                                                                                                                                          |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1–3. Scaffold, brand components, database | Done.                                                                                                                                                          |
-| 4. Public pages                           | Done: home, class pages, syllabus, updates, reviews, people, FAQ and waitlist signup.                                                                          |
-| 5. Sign-in                                | Built: GitHub, X, Google, Solana wallet, account linking and route protection. The OAuth providers need keys and haven't been tried against the real services. |
-| 6–14                                      | Not started. `/schedule` and `/apply` are "coming soon" pages.                                                                                                 |
+| Phase                                     | State                                                                                                                                                                         |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1–3. Scaffold, brand components, database | Done.                                                                                                                                                                         |
+| 4. Public pages                           | Done: home, class pages, syllabus, updates, reviews, people, FAQ and waitlist signup.                                                                                         |
+| 5. Sign-in                                | Built: GitHub, X, Google, Solana wallet, account linking and route protection. The OAuth providers need keys and haven't been tried against the real services.                |
+| 6. Staff area                             | Built: hidden sign-in with authenticator, content editors, drafts, uploads, waitlist export, staff roles and audit log. Not yet tried in a browser with a real staff account. |
+| 7–14                                      | Not started. `/schedule` and `/apply` are "coming soon" pages.                                                                                                                |
 
 ## Sign-in
 
@@ -37,20 +38,54 @@ How it works:
   unused. Roles and account existence are re-read from the database on every request.
 - Only Google's verified email is stored and auto-linked. Other providers link while signed in.
 - Every protected page and action must call `requireViewer` or `requireRole`; `proxy.ts` is only
-  an early redirect. Staff roles fail closed until phase 6 adds the second sign-in step.
+  an early redirect. Staff pages use `requireStaff` (below).
 - Wallets are detected through Wallet Standard. The picker is our own, not
   `wallet-adapter-react-ui`.
 
-## Editing content (until the admin area exists)
+## Staff area
 
-Edit rows in Supabase's **Table Editor**. Pages pick up changes after about a minute; reload twice.
+At `/staff/login` (change the first part with `STAFF_PATH`). Nothing on the site links to it.
 
-- Only published rows appear: `published` (FAQ, team, syllabus), `visible` (alumni),
-  `status = approved` (reviews), `status = published` (posts and Demo Day projects).
-- Section headings and "How class works" are in `site_settings`, key `site_copy`.
-  Run `pnpm db:seed` once if that row is missing; built-in defaults are used until then.
-- Which cohort is "next" and "current" is `site_settings`, key `cohort_pointers`.
-- Images must be site files or public Supabase Storage URLs. Others are ignored.
+### First-time setup
+
+1. `pnpm db:migrate` (adds the tables and columns this area needs).
+2. Set `ENCRYPTION_KEY` in `.env.local` to a new random value of at least 32 characters
+   (generate it like `AUTH_SECRET`, but don't reuse that one). It encrypts authenticator
+   secrets: **if it changes, every staff member must set up their authenticator again.**
+3. Sign in to the site with GitHub or Google at least once.
+4. Make yourself the first mentor: `pnpm staff add github <your-github-username> mentor`
+   (or `pnpm staff add email <your-google-address> mentor`).
+5. Open `/staff/login`, scan the QR code with an authenticator app and enter the code.
+
+A staff session lasts 12 hours. Lost your phone? Another mentor can reset it under
+**Staff & roles**, or run `pnpm staff reset-2fa github <username>`.
+
+### Image uploads (optional)
+
+In Supabase, create a Storage bucket named `public` and mark it **public**. Set `SUPABASE_URL`
+and `SUPABASE_SERVICE_ROLE_KEY` (server only: this key bypasses all database security).
+Without these, image fields still accept a public Supabase Storage address.
+
+### Editing
+
+- Saving updates the public site immediately; publish settings still apply. A tab a visitor
+  already has open can show older content for up to 5 minutes when they follow site links.
+- **Classes** and **Homepage & copy** also offer _Save draft_ → _Preview_ → _Publish_.
+  Other content uses its publish setting as the draft state.
+- Times in the staff area are in UTC.
+- Edits made directly in Supabase appear after about a minute.
+
+### How it's protected
+
+- Access needs an allowlist entry **and** a role, a session started with GitHub or Google, and
+  an authenticator code. All are re-checked on the server for every request.
+- Every admin page, action and route calls `requireStaff` itself; a test enforces this.
+  `proxy.ts` only adds the early 404.
+- Someone whose access was removed during a live session gets the not-found page with status
+  200, not 404, because the early check doesn't query the database. They get no content.
+- Staff & roles, content and exports are mentor-only. TAs see the overview until phases 7–9
+  add their class-running tools.
+- Changes, uploads, exports and staff sign-ins are recorded in the audit log.
 
 ## Known limits
 
@@ -99,6 +134,10 @@ Every table must call `.enableRLS()`; a test checks this.
   mockup shows the leaf.
 - **`alumni_cohorts`** is an extra table. Alumni from before the site existed have no user account,
   so `cohort_members` cannot record their cohort (§6.9).
+- **Staff second step** is an authenticator app. Passkeys (the spec's other option) aren't built,
+  and the `admin.<domain>` subdomain option isn't either; use `STAFF_PATH`.
+- **Markdown** is edited in a plain text box, checked with Preview, not a rich editor.
+- **`content_drafts`** is an extra table, for drafts of content that is already live.
 - **Spring and summer** use a sparkle sticker, since there is no art for them yet.
 - **Next.js 16** uses Cache Components and renames middleware to `proxy.ts`. Read
   `node_modules/next/dist/docs/` before adding data fetching or the §4.4 route protection.

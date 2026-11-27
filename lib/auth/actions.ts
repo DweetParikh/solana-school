@@ -1,7 +1,9 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { STAFF_COOKIE } from "@/lib/admin/crypto";
 import { getDb } from "@/lib/db/client";
 import { unlinkAccount } from "./accounts";
 import { signIn, signOut } from "./index";
@@ -16,6 +18,7 @@ export async function startOAuth(data: FormData) {
 }
 
 export async function signOutAction() {
+  (await cookies()).delete(STAFF_COOKIE);
   await signOut({ redirectTo: "/" });
 }
 
