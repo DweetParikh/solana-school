@@ -1,0 +1,49 @@
+import { z } from "zod";
+
+/** Blank values in .env files count as "not set". */
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
+
+/**
+ * Variables the app reads today. Later phases add theirs here as the features land;
+ * `.env.example` already lists the full set.
+ */
+const schema = z.object({
+  NEXT_PUBLIC_SITE_URL: optional(z.url()),
+  NEXT_PUBLIC_DISCORD_INVITE_URL: optional(z.url()),
+  DATABASE_URL: optional(z.string()),
+  AUTH_SECRET: optional(z.string()),
+  AUTH_GITHUB_ID: optional(z.string()),
+  AUTH_GITHUB_SECRET: optional(z.string()),
+  AUTH_TWITTER_ID: optional(z.string()),
+  AUTH_TWITTER_SECRET: optional(z.string()),
+  AUTH_GOOGLE_ID: optional(z.string()),
+  AUTH_GOOGLE_SECRET: optional(z.string()),
+  NEXT_PUBLIC_SOLANA_CLUSTER: optional(z.enum(["devnet", "testnet", "mainnet-beta"])),
+  UPSTASH_REDIS_REST_URL: optional(z.url()),
+  UPSTASH_REDIS_REST_TOKEN: optional(z.string()),
+});
+
+const parsed = schema.parse({
+  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+  NEXT_PUBLIC_DISCORD_INVITE_URL: process.env.NEXT_PUBLIC_DISCORD_INVITE_URL,
+  DATABASE_URL: process.env.DATABASE_URL,
+  AUTH_SECRET: process.env.AUTH_SECRET,
+  AUTH_GITHUB_ID: process.env.AUTH_GITHUB_ID,
+  AUTH_GITHUB_SECRET: process.env.AUTH_GITHUB_SECRET,
+  AUTH_TWITTER_ID: process.env.AUTH_TWITTER_ID,
+  AUTH_TWITTER_SECRET: process.env.AUTH_TWITTER_SECRET,
+  AUTH_GOOGLE_ID: process.env.AUTH_GOOGLE_ID,
+  AUTH_GOOGLE_SECRET: process.env.AUTH_GOOGLE_SECRET,
+  NEXT_PUBLIC_SOLANA_CLUSTER: process.env.NEXT_PUBLIC_SOLANA_CLUSTER,
+  UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
+  UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
+});
+
+export const env = {
+  ...parsed,
+  NEXT_PUBLIC_SOLANA_CLUSTER: parsed.NEXT_PUBLIC_SOLANA_CLUSTER ?? "devnet",
+  NEXT_PUBLIC_SITE_URL: parsed.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  NEXT_PUBLIC_DISCORD_INVITE_URL:
+    parsed.NEXT_PUBLIC_DISCORD_INVITE_URL ?? "https://discord.gg/nZqAVPbcA",
+};

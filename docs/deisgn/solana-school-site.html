@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana School</title>
+<meta name="description" content="Solana School: upcoming winter class, the fall class showcase, winners, reviews and the people behind it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231b1b1b'/%3E%3Cpath d='M50 12 59 30 72 22 69 44 88 38 80 54 94 60 76 70 80 80 60 76 57 92H43L40 76 20 80 24 70 6 60 20 54 12 38 31 44 28 22 41 30Z' fill='%232fd38f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1b1b1b; --bg2:#151515; --card:#232323; --line:#3a3a3a;
+  --green:#2fd38f; --green-d:#1f7a57; --yellow:#f3c32c; --orange:#d9763a; --purple:#9b6bff;
+  --cream:#f4f1ea; --muted:#b9b6ae; --dim:#77746d;
+  --display:'Anton','Impact',sans-serif; --body:'Archivo',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--body);line-height:1.5;overflow-x:hidden;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:22px 22px}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:50;background:rgba(27,27,27,.82);backdrop-filter:blur(10px);border-bottom:1px solid #2c2c2c}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--mono);font-weight:600;letter-spacing:.16em;font-size:13px;color:var(--green);white-space:nowrap}
+.brand svg{width:26px;height:26px}
+.brand span{color:var(--muted);font-weight:400}
+.links{display:flex;gap:6px;margin-left:auto}
+.links a{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:9px 14px;border-radius:999px;transition:.2s}
+.links a:hover{color:var(--cream);background:#262626}
+.links a.on{color:#111;background:var(--green)}
+.nav .btn{padding:10px 18px;font-size:13px}
+.burger{display:none;margin-left:auto;background:none;border:2px solid var(--line);color:var(--cream);border-radius:10px;width:44px;height:40px;cursor:pointer;font-size:18px}
+
+/* ---------- shared bits ---------- */
+.tape{display:inline-block;background:var(--yellow);color:#151515;font-family:var(--mono);font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;transform:rotate(-2deg);box-shadow:3px 3px 0 #000}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow)}
+.kick{font-family:var(--mono);color:var(--green);letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.blob{position:relative;display:inline-block;isolation:isolate;padding:.28em 1em .24em;background:var(--green);border-radius:58% 42% 52% 48% / 62% 54% 46% 38%;transform:rotate(-1.6deg)}
+.blob::after{content:"";position:absolute;inset:10px -16px -14px 12px;border:3px solid var(--green-d);border-radius:46% 54% 48% 52% / 56% 38% 62% 44%;z-index:-1}
+.blob h1,.blob h2{font-family:var(--display);font-weight:400;text-transform:uppercase;color:#fff;line-height:1.02;text-shadow:3px 3px 0 rgba(0,0,0,.22);letter-spacing:.01em}
+.blob h2{font-size:clamp(34px,5vw,58px)}
+.blob h1{font-size:clamp(40px,6.4vw,84px)}
+.sec{padding:84px 0 20px}
+.sec-head{margin-bottom:44px}
+.sec-head p{margin-top:26px;font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:640px}
+.sec-head p b{color:var(--cream)}
+.lede{font-size:clamp(18px,2.1vw,22px);color:var(--muted);max-width:560px}
+.lede b{color:var(--cream)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:16px;text-decoration:none;padding:14px 24px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s;box-shadow:3px 3px 0 #000}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #000}
+.btn-green{background:var(--green);color:#0e1a14}
+.btn-cream{background:var(--cream);color:#111}
+.btn-ghost{background:transparent;color:var(--cream);border-color:var(--cream)}
+.btn[aria-disabled="true"]{opacity:.75;cursor:default}
+.btn[aria-disabled="true"]:hover{transform:none;box-shadow:3px 3px 0 #000}
+
+/* cards */
+.card{position:relative;background:var(--card);border:3px solid var(--cream);border-radius:20px;padding:26px;box-shadow:6px 6px 0 #0a0a0a;transition:transform .25s}
+.card:hover{transform:rotate(0) translateY(-4px)!important}
+.c-green{border-color:var(--green)} .c-yellow{border-color:var(--yellow)} .c-orange{border-color:var(--orange)} .c-purple{border-color:var(--purple)}
+.t1{transform:rotate(-1.2deg)} .t2{transform:rotate(.9deg)} .t3{transform:rotate(-.6deg)} .t4{transform:rotate(1.3deg)}
+.num{font-family:var(--display);font-size:clamp(56px,7vw,84px);line-height:1}
+.n-green{color:var(--green)} .n-yellow{color:var(--yellow)} .n-orange{color:var(--orange)} .n-purple{color:var(--purple)} .n-cream{color:var(--cream)}
+.label{font-weight:700;font-size:19px;line-height:1.25;margin-top:10px}
+.grid{display:grid;gap:26px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.sample{position:absolute;top:-13px;right:16px;background:var(--bg);color:var(--yellow);border:2px dashed var(--yellow);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:6px;transform:rotate(2deg);z-index:3}
+.chip{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--green);border:1.5px solid var(--green-d);border-radius:999px;padding:3px 11px;margin:0 6px 6px 0}
+.note{font-family:var(--mono);font-size:13px;color:var(--dim);margin-top:30px}
+.note b{color:var(--muted);font-weight:500}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* pages */
+.page{display:none}
+.page.active{display:block}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:64px 0 40px;min-height:640px}
+.mega{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(58px,9.6vw,128px);line-height:.93;margin:26px 0 24px;color:var(--cream)}
+.mega em{font-style:normal;color:var(--green)}
+.hero-sm{min-height:0;padding:56px 0 20px;grid-template-columns:1fr}
+.hero-sm .mega{font-size:clamp(50px,8vw,104px)}
+.hero .eyebrow{margin-bottom:14px}
+.count{display:flex;gap:12px;margin-top:30px}
+.count div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 16px;text-align:center;min-width:78px}
+.count b{display:block;font-family:var(--display);font-weight:400;font-size:34px;color:var(--yellow);line-height:1.1}
+.count span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+
+/* collage */
+.coll{position:relative;height:520px;width:100%}
+.coll>*{position:absolute}
+.coll .blobcard{left:6%;top:36%;width:84%;background:var(--green);color:#fff;font-family:var(--display);text-transform:uppercase;font-size:clamp(34px,4.6vw,58px);line-height:1.02;text-align:center;padding:46px 20px 42px;border-radius:54% 46% 50% 50% / 60% 52% 48% 40%;text-shadow:3px 3px 0 rgba(0,0,0,.22);transform:rotate(-2.5deg);box-shadow:10px 10px 0 rgba(31,122,87,.55)}
+.coll .code{font-family:var(--mono);font-size:12.5px;color:#8a8a8a;line-height:1.5;white-space:pre}
+.coll .squig{left:2%;top:2%;width:46%;transform:rotate(-8deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.coll .orb{right:3%;bottom:3%;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff6b0,#f0e068 38%,#7fcf9a 80%);display:grid;place-items:center;font-family:'Archivo';font-weight:800;font-size:48px;color:var(--purple);box-shadow:0 10px 18px rgba(0,0,0,.5)}
+.coll .vol{left:3%;bottom:2%;width:190px;background:#d9d6d0;border:2px solid #fff;border-radius:6px;padding:10px 14px 12px;color:#333;font-size:12px;font-weight:600;transform:rotate(-4deg);box-shadow:0 10px 16px rgba(0,0,0,.45)}
+.coll .vol i{display:block;height:8px;margin-top:7px;background:#8f8c86;border-radius:4px;position:relative}
+.coll .vol i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:62%;background:#6b6862;border-radius:4px}
+.coll .scrawl{right:4%;top:4%;width:120px;stroke:var(--green)}
+.sticker{filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));animation:bob 7s ease-in-out infinite;pointer-events:none}
+@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:4deg}}
+.deco{position:absolute;pointer-events:none}
+
+/* ticker */
+.ticker{margin:30px 0 0;border-block:2px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:14px 0;animation:tick 38s linear infinite;font-family:var(--display);font-size:26px;letter-spacing:.04em;text-transform:uppercase;color:var(--cream)}
+.ticker span{margin:0 26px}
+.ticker .g{color:var(--green)} .ticker .y{color:var(--yellow)} .ticker .o{color:var(--orange)} .ticker .p{color:var(--purple)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* flow */
+.flow{display:flex;align-items:flex-start;gap:6px}
+.step{flex:1;text-align:center}
+.step .box{background:var(--card);border:3px solid var(--cream);border-radius:16px;padding:20px 12px 16px;box-shadow:4px 4px 0 #0a0a0a}
+.step .box b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:23px;line-height:1.1}
+.step .box small{display:block;margin-top:6px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.step .box .pill{display:inline-block;margin-top:10px;background:var(--green);color:#0b1a12;font-family:var(--mono);font-weight:600;font-size:12px;padding:5px 12px;border-radius:999px}
+.step p{margin-top:14px;font-size:14.5px;color:var(--muted);padding:0 6px}
+.arrow{flex:0 0 38px;margin-top:34px;color:var(--cream)}
+
+/* lists */
+.alist{list-style:none}
+.alist li{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:2px dashed #3d3d3d;font-weight:700;font-size:clamp(18px,2vw,22px)}
+.alist li i{font-style:normal;font-family:var(--mono);font-weight:600;font-size:15px;color:var(--green)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+
+/* news */
+.news{display:grid;gap:22px}
+.post{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start}
+.post .when{font-family:var(--mono);font-size:13px;color:var(--yellow);letter-spacing:.1em;text-transform:uppercase}
+.post h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;line-height:1.1;margin:4px 0 8px}
+.post p{color:var(--muted)}
+
+/* band */
+.band{margin:90px 0 0;position:relative;overflow:hidden;background:var(--bg2);border-block:2px solid var(--line);padding:70px 0}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.band p{color:var(--muted);font-size:19px;margin-top:22px;max-width:520px}
+
+/* winners */
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:26px;align-items:end}
+.win{padding:30px 26px 26px}
+.win .place{font-family:var(--display);font-size:72px;line-height:1}
+.win h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:34px;line-height:1.05;margin:8px 0 4px}
+.win .by{font-family:var(--mono);font-size:13px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.win p{color:var(--muted);font-size:15.5px;margin-bottom:14px}
+.win.first{padding-block:44px 34px}
+.links-row{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.mini{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--cream)}
+a.mini:hover{border-color:var(--green);color:var(--green)}
+.mini.off{opacity:.45}
+.proj h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:26px;line-height:1.1;margin-bottom:4px}
+.proj .by{font-family:var(--mono);font-size:12.5px;color:var(--green);letter-spacing:.06em;margin-bottom:10px}
+.proj p{color:var(--muted);font-size:15px;margin-bottom:12px}
+
+/* reviews */
+.wall{columns:3;column-gap:26px}
+.wall .card{break-inside:avoid;margin-bottom:30px}
+.q{font-size:18px;line-height:1.5;margin-bottom:18px}
+.q::before{content:"“";font-family:var(--display);font-size:64px;line-height:.5;display:block;color:var(--green);margin-bottom:10px}
+.who{display:flex;align-items:center;gap:12px}
+.who b{display:block;font-weight:700}
+.who small{font-family:var(--mono);color:var(--muted);font-size:12px;letter-spacing:.04em}
+
+/* people */
+.person{display:flex;gap:22px;align-items:center;padding:24px 28px}
+.av{flex:0 0 auto;width:96px;height:96px;border-radius:50%;border:4px solid var(--purple);background:#2b2b2b;display:grid;place-items:center;font-family:var(--display);font-size:38px;color:var(--cream);overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.s{width:60px;height:60px;border-width:3px;font-size:24px}
+.person h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:34px;line-height:1.05}
+.role{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin:4px 0 8px}
+.person p{color:var(--muted);font-size:16px}
+.stackp{display:grid;gap:26px;max-width:860px}
+.stackp .person:nth-child(2){margin-left:60px}
+.bcard{display:flex;gap:14px;align-items:center;padding:16px 18px;border-width:2.5px}
+.bcard b{display:block;font-weight:700;line-height:1.2}
+.bcard small{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* footer */
+footer{margin-top:110px;border-top:2px solid var(--line);background:var(--bg2);position:relative;overflow:hidden}
+.foot{padding:80px 0 40px;text-align:center;position:relative}
+.foot .blob h2{font-size:clamp(38px,6vw,76px)}
+.foot p{margin:30px auto 0;color:var(--muted);font-size:18px}
+.foot .btns{justify-content:center}
+.fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:60px;padding-top:24px;border-top:1px dashed #333;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.08em}
+.fine a{color:var(--muted);text-decoration:none;margin-left:18px}
+.fine a:hover{color:var(--green)}
+
+.faint{position:absolute;font-family:var(--mono);font-size:13px;color:#2f2f2f;white-space:pre;pointer-events:none;user-select:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .coll{height:440px;max-width:560px;margin-inline:auto}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .podium{grid-template-columns:1fr;align-items:stretch}
+  .wall{columns:2}
+  .flow{flex-direction:column;align-items:stretch}
+  .arrow{transform:rotate(90deg);align-self:center;margin:0}
+  .twocol{grid-template-columns:1fr}
+  .stackp .person:nth-child(2){margin-left:0}
+}
+@media(max-width:800px){
+  .burger{display:block}
+  .nav .btn{display:none}
+  .links{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;background:#1b1b1bf2;padding:14px 24px 22px;border-bottom:2px solid var(--line);margin:0}
+  .links.open{display:flex}
+  .links a{padding:14px 16px;font-size:14px}
+}
+@media(max-width:640px){
+  .wrap{width:min(1180px,100% - 32px)}
+  .g4,.g3,.g2{grid-template-columns:1fr}
+  .wall{columns:1}
+  .post{grid-template-columns:1fr;gap:6px}
+  .person{flex-direction:column;text-align:center}
+  .count{flex-wrap:wrap}
+  .sec{padding-top:64px}
+  .coll .vol{width:150px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sticker,.ticker div{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- sticker + icon symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="arm" d="M50 50V9M50 27 36 15M50 27 64 15M50 40 40 32M50 40 60 32"/>
+    <linearGradient id="gq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98cff"/><stop offset=".55" stop-color="#7a52f0"/><stop offset="1" stop-color="#5a8bff"/></linearGradient>
+  </defs>
+  <symbol id="leaf" viewBox="0 0 100 110">
+    <path d="M50 4 59 24 72 16 69 38 90 32 81 48 97 55 77 65 82 76 61 72 58 90 50 88 42 90 39 72 18 76 23 65 3 55 19 48 10 32 31 38 28 16 41 24Z" fill="#d2692e" stroke="#f7f0e6" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
+    <path d="M50 92 56 106" stroke="#f7f0e6" stroke-width="7" stroke-linecap="round"/>
+    <path d="M50 92V26M50 72 26 54M50 72 74 54M50 54 34 38M50 54 66 38" stroke="#8c3c14" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="flake" viewBox="0 0 100 100">
+    <g stroke="#f4f9ff" stroke-width="13" stroke-linecap="round" fill="none">
+      <use href="#arm"/><use href="#arm" transform="rotate(60 50 50)"/><use href="#arm" transform="rotate(120 50 50)"/><use href="#arm" transform="rotate(180 50 50)"/><use href="#arm" transform="rotate(240 50 50)"/><use href="#arm" transform="rotate(300 50 50)"/>
+    </g>
+    <g stroke="#6fa9f5" stroke-width="4.5" stroke-linecap="round" fill="none">
+      <use href="#arm"/><use href="#arm" transform="rotate(60 50 50)"/><use href="#arm" transform="rotate(120 50 50)"/><use href="#arm" transform="rotate(180 50 50)"/><use href="#arm" transform="rotate(240 50 50)"/><use href="#arm" transform="rotate(300 50 50)"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#/winter" aria-label="Solana School home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 59 28 72 20 69 43 90 36 81 53 96 59 77 70 82 81 61 77 58 94H42L39 77 18 81 23 70 4 59 19 53 10 36 31 43 28 20 41 28Z" fill="#2fd38f"/></svg>
+      SOLANA SCHOOL
+    </a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#/winter" data-r="winter">Winter Class</a>
+      <a href="#/fall" data-r="fall">Fall Class</a>
+      <a href="#/reviews" data-r="reviews">Reviews</a>
+      <a href="#/people" data-r="people">People</a>
+    </nav>
+    <a class="btn btn-green discord-link" target="_blank" rel="noopener">Join Discord</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= WINTER (home) ================= -->
+<section class="page" id="p-winter" data-title="Winter Class">
+  <div class="wrap hero">
+    <div>
+      <span class="tape">Solana School · Winter Class</span>
+      <h1 class="mega">This winter<br>is for<br><em>builders</em></h1>
+      <p class="eyebrow" id="w-status"></p>
+      <p class="lede" id="w-dates"></p>
+      <div class="btns">
+        <a class="btn btn-green" id="w-apply"></a>
+        <a class="btn btn-ghost discord-link" target="_blank" rel="noopener">Get updates on Discord</a>
+      </div>
+      <div class="count" id="w-count"></div>
+    </div>
+    <div class="coll" id="w-collage" aria-hidden="true"></div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tick1"></div></div>
+
+  <div class="wrap sec">
+    <div class="sec-head rv">
+      <div class="blob"><h2>What to expect</h2></div>
+      <p>If you're ambitious and ready to learn, there is <b>no better way to spend your winter.</b></p>
+    </div>
+    <div class="grid g4" id="w-stats"></div>
+    <p class="note rv"><b>Format based on Fall 2026.</b> Final winter schedule, length and tracks will be confirmed in the announcement below.</p>
+  </div>
+
+  <div class="wrap sec">
+    <div class="sec-head rv">
+      <div class="blob"><h2>How class works</h2></div>
+      <p>By the end, you won't just have code that runs. <b>You'll understand why it runs.</b></p>
+    </div>
+    <div class="flow rv" id="w-flow"></div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="sec-head rv">
+      <div class="blob"><h2>Latest news</h2></div>
+    </div>
+    <div class="news" id="w-news"></div>
+  </div>
+
+  <div class="band">
+    <span class="faint" style="left:4%;top:16%">"name": "cou…"
+"version": "1"
+"spec": "0.1"</span>
+    <div class="wrap">
+      <div class="rv">
+        <div class="blob"><h2>See what fall built</h2></div>
+        <p>Winners, projects, reviews and the people behind the Fall 2026 class.</p>
+      </div>
+      <div class="btns rv"><a class="btn btn-cream" href="#/fall">Explore Fall Class →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FALL ================= -->
+<section class="page" id="p-fall" data-title="Fall Class">
+  <div class="wrap hero hero-sm">
+    <div>
+      <span class="tape">Solana School · Fall Class · Showcase</span>
+      <h1 class="mega">Fall 2026<br>Demo Day <em>winners</em></h1>
+      <p class="lede" id="f-dates"></p>
+    </div>
+    <div class="deco" id="f-deco" aria-hidden="true"></div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tick2"></div></div>
+
+  <div class="wrap sec">
+    <div class="sec-head rv">
+      <div class="blob"><h2>The class in numbers</h2></div>
+    </div>
+    <div class="grid g4" id="f-stats"></div>
+    <p class="note rv" id="f-plus"></p>
+  </div>
+
+  <div class="wrap sec" id="winners">
+    <div class="sec-head rv">
+      <div class="blob"><h2>Demo Day winners</h2></div>
+      <p>The projects that stood out when the cohort shipped for <b>Demo Day</b>.</p>
+    </div>
+    <div class="podium" id="f-podium"></div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="sec-head rv">
+      <div class="blob"><h2>Everything we shipped</h2></div>
+      <p>Programs, clients and indexers from the cohort. <b>Real code, built live.</b></p>
+    </div>
+    <div class="grid g3" id="f-projects"></div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="sec-head rv">
+      <div class="blob"><h2>The curriculum</h2></div>
+      <p>Seven weeks, from <b>first PDA</b> to <b>Demo Day.</b></p>
+    </div>
+    <ol class="alist twocol rv" id="f-curr" style="list-style:none"></ol>
+  </div>
+
+  <div class="wrap sec">
+    <div class="sec-head rv">
+      <div class="blob"><h2>Guest lectures</h2></div>
+      <p>Top Solana devs joined the class to share how they build in production.</p>
+    </div>
+    <div class="grid g3" id="f-guests"></div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="page" id="p-reviews" data-title="Reviews">
+  <div class="wrap hero hero-sm">
+    <div>
+      <span class="tape">Solana School · Reviews</span>
+      <h1 class="mega">Builders<br>say <em>things</em></h1>
+      <p class="lede">Unfiltered words from people who came curious and left shipping.</p>
+      <div class="btns"><a class="btn btn-green" id="r-submit" target="_blank" rel="noopener"></a></div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tick3"></div></div>
+  <div class="wrap sec">
+    <div class="wall" id="r-wall"></div>
+  </div>
+</section>
+
+<!-- ================= PEOPLE ================= -->
+<section class="page" id="p-people" data-title="People">
+  <div class="wrap hero hero-sm">
+    <div>
+      <span class="tape">Solana School · People</span>
+      <h1 class="mega">Two hosts.<br>Two TAs.<br><em>Builders first.</em></h1>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tick4"></div></div>
+
+  <div class="wrap sec">
+    <div class="sec-head rv"><div class="blob"><h2>Your hosts</h2></div></div>
+    <div class="stackp" id="pe-hosts"></div>
+  </div>
+  <div class="wrap sec">
+    <div class="sec-head rv"><div class="blob"><h2>Teaching assistants</h2></div></div>
+    <div class="stackp" id="pe-tas"></div>
+  </div>
+  <div class="wrap sec">
+    <div class="sec-head rv">
+      <div class="blob"><h2>The Fall 2026 cohort</h2></div>
+      <p>The builders who showed up live, every Monday, Wednesday and Friday.</p>
+    </div>
+    <div class="grid g4" id="pe-cohort"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="faint" style="left:3%;top:10%">"ritable": {
+"da": { "eed" }</span>
+  <div class="wrap foot">
+    <div class="blob"><h2>Come curious.<br>Leave shipping.</h2></div>
+    <p>Questions any time on Discord · see you in class!</p>
+    <div class="btns"><a class="btn btn-green discord-link" target="_blank" rel="noopener">Join the Discord</a></div>
+    <div class="fine">
+      <span id="foot-note"></span>
+      <span><a href="#/winter">Winter</a><a href="#/fall">Fall</a><a href="#/reviews">Reviews</a><a href="#/people">People</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT YOUR CONTENT HERE
+   Anything with  placeholder:true  shows a yellow "Sample" tag on the site.
+   Replace the text, set placeholder:false (or delete it) and the tag goes away.
+   ===================================================================== */
+const DATA = {
+  discord: "https://discord.gg/nZqAVPbcA",
+  footerNote: "Solana School · Come curious. Leave shipping.",
+
+  winter: {
+    status: "Details coming soon",
+    dates:  "Dates, tracks and applications will be announced right here and on Discord.",
+    start:  null,                       // e.g. "2027-01-12T09:00:00Z" turns on a countdown
+    applyLabel: "Applications opening soon",
+    applyUrl:   "",                     // paste your form link to activate the button
+    stats: [
+      { n: "7",    l: "Weeks of hands-on building", c: "cream"  },
+      { n: "21",   l: "Live sessions, Mon/Wed/Fri", c: "green"  },
+      { n: "1.5h", l: "Per session, built live in class", c: "orange" },
+      { n: "1",    l: "Demo Day to ship for", c: "purple" }
+    ],
+    news: [
+      { date: "Soon", tag: "Winter class", title: "Winter class details are on the way",
+        body: "Join the Discord to be first to hear about dates, tracks and how to apply." },
+      { date: "TBA", tag: "Announcement", title: "Add your next announcement here",
+        body: "Open applications, guest lecturers, new tracks. Edit DATA.winter.news.", placeholder: true }
+    ]
+  },
+
+  flow: [
+    { t: "Learn concept",  s: "live in class",   d: "Concepts taught and built live, together" },
+    { t: "Solo challenge", s: "between sessions", d: "Take a challenge home and push as far as you can" },
+    { t: "Debug together", s: "back in class",   d: "Bring your blockers, we untangle them as a group" },
+    { t: "Ideate",         s: "your project",    d: "Shape the idea you'll build for Demo Day" },
+    { t: "Demo Day",       s: "submit · final day", pill: "→ Colosseum", d: "Enter your project. Practice presenting. Get ready for Colosseum." }
+  ],
+
+  fall: {
+    dates: "Aug 31 – Oct 16, 2026 · Mon / Wed / Fri · 1.5 hours per session",
+    stats: [
+      { n: "7",    l: "Weeks of hands-on building", c: "cream"  },
+      { n: "21",   l: "Live sessions, Mon/Wed/Fri", c: "green"  },
+      { n: "1.5h", l: "Per session, built live in class", c: "orange" },
+      { n: "1",    l: "Demo Day, Oct 16", c: "purple" }
+    ],
+    plus: "Plus guest lectures from top Solana devs · open office hours with Solana Foundation DevRel · real programs shipped every week",
+    curriculum: [
+      "Solana architecture, PDAs & your dev environment",
+      "Anchor: build a vault & escrow from scratch",
+      "Token-2022 & transfer hooks",
+      "Native Rust with Pinocchio & CU optimization",
+      "Metaplex, Codama & client generation",
+      "Indexing with Geyser & real-time streams",
+      "Office hours with Solana Foundation DevRel",
+      "Demo Day: practice presenting, get ready for Colosseum"
+    ],
+    winners: [
+      { place: "2nd", project: "Runner-up project", builder: "Builder name",
+        blurb: "One or two lines on what it does and why it stood out to the judges.",
+        tags: ["Anchor", "Token-2022"], github: "", demo: "", placeholder: true },
+      { place: "1st", project: "Winning project", builder: "Builder name",
+        blurb: "One or two lines on what it does and why it took first place on Demo Day.",
+        tags: ["Anchor", "PDAs", "Codama"], github: "", demo: "", placeholder: true },
+      { place: "3rd", project: "Third place project", builder: "Builder name",
+        blurb: "One or two lines on what it does and what made it special.",
+        tags: ["Pinocchio"], github: "", demo: "", placeholder: true }
+    ],
+    projects: [
+      { project: "Project name", builder: "Builder name", blurb: "What it does in one sentence.", tags: ["Anchor"], github: "", demo: "", placeholder: true },
+      { project: "Project name", builder: "Builder name", blurb: "What it does in one sentence.", tags: ["Token-2022"], github: "", demo: "", placeholder: true },
+      { project: "Project name", builder: "Builder name", blurb: "What it does in one sentence.", tags: ["Geyser"], github: "", demo: "", placeholder: true },
+      { project: "Project name", builder: "Builder name", blurb: "What it does in one sentence.", tags: ["Pinocchio"], github: "", demo: "", placeholder: true },
+      { project: "Project name", builder: "Builder name", blurb: "What it does in one sentence.", tags: ["Metaplex"], github: "", demo: "", placeholder: true },
+      { project: "Project name", builder: "Builder name", blurb: "What it does in one sentence.", tags: ["Codama"], github: "", demo: "", placeholder: true }
+    ],
+    guests: [
+      { name: "Guest lecturer", role: "Role · Company", topic: "Talk topic goes here.", placeholder: true },
+      { name: "Guest lecturer", role: "Role · Company", topic: "Talk topic goes here.", placeholder: true },
+      { name: "Guest lecturer", role: "Role · Company", topic: "Talk topic goes here.", placeholder: true }
+    ]
+  },
+
+  reviews: {
+    submitLabel: "Share your review",
+    submitUrl: "",                      // paste a form link, or leave blank to use Discord
+    items: [
+      { quote: "Replace this with a real review from a cohort member. Keep it honest and specific.", name: "Builder name", meta: "Fall 2026", placeholder: true },
+      { quote: "What did you build? What clicked? What would you tell the next cohort?", name: "Builder name", meta: "Fall 2026", placeholder: true },
+      { quote: "Short reviews work great too.", name: "Builder name", meta: "Fall 2026", placeholder: true },
+      { quote: "Reviews can also come from guest lecturers, TAs or alumni of earlier cohorts.", name: "Name", meta: "Summer School alum", placeholder: true },
+      { quote: "Paste the exact words people sent you so the wall stays authentic.", name: "Builder name", meta: "Fall 2026", placeholder: true },
+      { quote: "Add as many as you like. The wall lays itself out.", name: "Builder name", meta: "Fall 2026", placeholder: true }
+    ]
+  },
+
+  people: {
+    hosts: [
+      { name: "Andre Correia", role: "Main host · Head of DevRel", photo: "",
+        bio: "Head of Developer Relations at Solana Foundation. Brings the guest lecturers and the hard questions." },
+      { name: "Chaerin Kim", role: "Main host · Developer Relations", photo: "",
+        bio: "Developer Relations at Solana Foundation. With you at every session, from your first PDA to Demo Day." }
+    ],
+    tas: [
+      { name: "Aryan Singh", role: "Teaching assistant", photo: "",
+        bio: "Solana Summer School alum & developer, currently a 3rd-year undergraduate." },
+      { name: "Javier Bonilla", role: "Teaching assistant", photo: "",
+        bio: "Solana Summer School graduate, University of Michigan class of 2026. Solo developer building in crypto since December 2025." }
+    ],
+    cohort: [
+      { name: "Builder name", handle: "@handle", placeholder: true },
+      { name: "Builder name", handle: "@handle", placeholder: true },
+      { name: "Builder name", handle: "@handle", placeholder: true },
+      { name: "Builder name", handle: "@handle", placeholder: true },
+      { name: "Builder name", handle: "@handle", placeholder: true },
+      { name: "Builder name", handle: "@handle", placeholder: true },
+      { name: "Builder name", handle: "@handle", placeholder: true },
+      { name: "Builder name", handle: "@handle", placeholder: true }
+    ]
+  }
+};
+
+/* ===================== rendering ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const BORDERS = ["c-green", "c-yellow", "c-orange", "c-purple"];
+const TILTS = ["t1", "t2", "t3", "t4"];
+const RINGS = ["#9b6bff", "#2fd38f", "#f3c32c", "#d9763a"];
+const initials = n => n.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+const sample = p => p ? '<span class="sample">Sample · edit me</span>' : "";
+const stk = (id, style, cls = "") => `<svg class="sticker deco ${cls}" style="${style}" viewBox="0 0 100 110" aria-hidden="true"><use href="#${id}"/></svg>`;
+const avatar = (p, small = false, i = 0) => `<div class="av ${small ? "s" : ""}" style="border-color:${RINGS[i % 4]}">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : esc(initials(p.name))}</div>`;
+
+function collage(season) {
+  const flakes = season === "winter";
+  const st = flakes
+    ? stk("flake", "left:2%;top:58%;width:96px;animation-delay:-1s") + stk("flake", "right:2%;top:30%;width:74px;animation-delay:-3s") + stk("flake", "right:20%;bottom:6%;width:60px;animation-delay:-5s") + stk("flake", "left:34%;top:2%;width:58px;animation-delay:-2s")
+    : stk("leaf", "left:2%;top:58%;width:96px;animation-delay:-1s") + stk("leaf", "right:2%;top:30%;width:74px;animation-delay:-3s") + stk("leaf", "right:20%;bottom:6%;width:60px;animation-delay:-5s") + stk("leaf", "left:34%;top:2%;width:58px;animation-delay:-2s");
+  return `
+    <svg class="squig" viewBox="0 0 190 130" aria-hidden="true"><path d="M14 112 54 26 96 112 138 26 176 100" fill="none" stroke="url(#gq)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 108 54 22 96 108 138 22 176 96" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="code" style="right:2%;top:2%">"name": "cou…"
+"version": "1"
+"spec": "0.1"
+"descripti…</div>
+    <div class="blobcard">Solana School<br>${flakes ? "Winter" : "Fall"} Class</div>
+    ${st}
+    <div class="vol" aria-hidden="true">Volume<i></i></div>
+    <div class="orb" aria-hidden="true">@</div>`;
+}
+
+const TICK = ["Come curious", "Leave shipping", "Learn live", "Debug together", "Ship for Demo Day", "From first PDA", "to Colosseum"];
+function ticker(id) {
+  const cls = ["g", "y", "o", "p"];
+  const one = TICK.map((t, i) => `<span class="${cls[i % 4]}">${t}</span><span>✦</span>`).join("");
+  $("#" + id).innerHTML = one + one + one + one;
+}
+
+function statCards(list) {
+  return list.map((s, i) => `
+    <div class="card rv ${["", "c-green", "c-yellow", "c-purple"][i % 4]} ${TILTS[i % 4]}">
+      <div class="num n-${s.c}">${esc(s.n)}</div>
+      <div class="label">${esc(s.l)}</div>
+    </div>`).join("");
+}
+
+function links(p) {
+  const a = (u, t) => u ? `<a class="mini" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : `<span class="mini off">${t}</span>`;
+  return `<div class="links-row">${a(p.github, "GitHub")}${a(p.demo, "Demo")}</div>`;
+}
+const tags = a => (a || []).map(t => `<span class="chip">${esc(t)}</span>`).join("");
+
+function renderAll() {
+  const d = DATA;
+  $$(".discord-link").forEach(a => a.href = d.discord);
+  $("#foot-note").textContent = d.footerNote;
+  ["tick1", "tick2", "tick3", "tick4"].forEach(ticker);
+
+  /* winter */
+  const w = d.winter;
+  $("#w-status").textContent = w.status;
+  $("#w-dates").textContent = w.dates;
+  const ap = $("#w-apply");
+  ap.textContent = w.applyLabel + (w.applyUrl ? " →" : "");
+  if (w.applyUrl) { ap.href = w.applyUrl; ap.target = "_blank"; ap.rel = "noopener"; } else { ap.setAttribute("aria-disabled", "true"); ap.removeAttribute("href"); }
+  $("#w-collage").innerHTML = collage("winter");
+  $("#w-stats").innerHTML = statCards(w.stats);
+  $("#w-flow").innerHTML = d.flow.map((s, i) => `
+    ${i ? '<svg class="arrow" viewBox="0 0 38 20" width="38" height="20" aria-hidden="true"><path d="M2 12C10 8 20 10 34 10M26 3 35 10 26 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ""}
+    <div class="step"><div class="box"><b>${esc(s.t)}</b><small>${esc(s.s)}</small>${s.pill ? `<span class="pill">${esc(s.pill)}</span>` : ""}</div><p>${esc(s.d)}</p></div>`).join("");
+  $("#w-news").innerHTML = w.news.map((n, i) => `
+    <article class="card post rv ${["c-green", "c-yellow", "c-purple", "c-orange"][i % 4]}">${sample(n.placeholder)}
+      <div><div class="when">${esc(n.date)}</div><span class="chip" style="margin-top:8px">${esc(n.tag)}</span></div>
+      <div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></div>
+    </article>`).join("");
+
+  /* countdown */
+  const cd = $("#w-count");
+  if (w.start) {
+    const tick = () => {
+      let ms = new Date(w.start) - Date.now();
+      if (isNaN(ms) || ms <= 0) { cd.innerHTML = ""; return; }
+      const D = Math.floor(ms / 864e5), H = Math.floor(ms % 864e5 / 36e5), M = Math.floor(ms % 36e5 / 6e4), S = Math.floor(ms % 6e4 / 1e3);
+      cd.innerHTML = [[D, "days"], [H, "hrs"], [M, "min"], [S, "sec"]].map(([v, l]) => `<div><b>${String(v).padStart(2, "0")}</b><span>${l}</span></div>`).join("");
+    };
+    tick(); setInterval(tick, 1000);
+  }
+
+  /* fall */
+  const f = d.fall;
+  $("#f-dates").textContent = f.dates;
+  $("#f-deco").style.cssText = "right:6%;top:14%;width:200px;height:200px";
+  $("#f-deco").innerHTML = stk("leaf", "left:0;top:0;width:110px") + stk("leaf", "left:90px;top:84px;width:70px;animation-delay:-3s") + stk("leaf", "left:20px;top:120px;width:54px;animation-delay:-5s");
+  $("#f-stats").innerHTML = statCards(f.stats);
+  $("#f-plus").innerHTML = "<b>Plus:</b> " + esc(f.plus.replace(/^Plus:?\s*/i, ""));
+  const pl = f.winners;
+  $("#f-podium").innerHTML = pl.map((p, i) => {
+    const first = p.place === "1st";
+    const col = first ? ["c-yellow", "n-yellow"] : p.place === "2nd" ? ["c-green", "n-green"] : ["c-orange", "n-orange"];
+    return `<article class="card win rv ${col[0]} ${first ? "first" : ""} ${TILTS[i]}">${sample(p.placeholder)}
+      <div class="place ${col[1]}">${esc(p.place)}</div>
+      <h3>${esc(p.project)}</h3><div class="by">by ${esc(p.builder)}</div>
+      <p>${esc(p.blurb)}</p><div>${tags(p.tags)}</div>${links(p)}</article>`;
+  }).join("");
+  $("#f-projects").innerHTML = f.projects.map((p, i) => `
+    <article class="card proj rv ${BORDERS[i % 4]} ${TILTS[i % 4]}">${sample(p.placeholder)}
+      <h3>${esc(p.project)}</h3><div class="by">by ${esc(p.builder)}</div>
+      <p>${esc(p.blurb)}</p><div>${tags(p.tags)}</div>${links(p)}</article>`).join("");
+  $("#f-curr").innerHTML = f.curriculum.map((c, i) => `<li><i>${String(i + 1).padStart(2, "0")}</i>${esc(c)}</li>`).join("");
+  $("#f-guests").innerHTML = f.guests.map((g, i) => `
+    <article class="card rv ${BORDERS[i % 4]} ${TILTS[i % 4]}">${sample(g.placeholder)}
+      <div class="who">${avatar(g, true, i)}<div><b>${esc(g.name)}</b><small>${esc(g.role)}</small></div></div>
+      <p style="margin-top:14px;color:var(--muted)">${esc(g.topic)}</p></article>`).join("");
+
+  /* reviews */
+  const r = d.reviews;
+  const rs = $("#r-submit");
+  rs.textContent = r.submitLabel + " →";
+  rs.href = r.submitUrl || d.discord;
+  $("#r-wall").innerHTML = r.items.map((x, i) => `
+    <article class="card rv ${BORDERS[i % 4]} ${TILTS[i % 4]}">${sample(x.placeholder)}
+      <div class="q">${esc(x.quote)}</div>
+      <div class="who">${avatar(x, true, i)}<div><b>${esc(x.name)}</b><small>${esc(x.meta)}</small></div></div>
+    </article>`).join("");
+
+  /* people */
+  const person = (p, i) => `
+    <article class="card person rv ${["c-green", "", "c-yellow", "c-purple"][i % 4]} ${TILTS[i % 4]}">
+      ${avatar(p, false, i)}<div><h3>${esc(p.name)}</h3><div class="role">${esc(p.role)}</div><p>${esc(p.bio)}</p></div>
+    </article>`;
+  $("#pe-hosts").innerHTML = d.people.hosts.map(person).join("");
+  $("#pe-tas").innerHTML = d.people.tas.map((p, i) => person(p, i + 2)).join("");
+  $("#pe-cohort").innerHTML = d.people.cohort.map((p, i) => `
+    <div class="card bcard rv ${BORDERS[i % 4]}">${sample(p.placeholder)}${avatar(p, true, i)}<div><b>${esc(p.name)}</b><small>${esc(p.handle)}</small></div></div>`).join("");
+}
+
+/* ===================== router ===================== */
+const ROUTES = ["winter", "fall", "reviews", "people"];
+function route() {
+  let r = (location.hash.replace(/^#\/?/, "").split("/")[0] || "winter").toLowerCase();
+  if (!ROUTES.includes(r)) r = "winter";
+  $$(".page").forEach(p => p.classList.toggle("active", p.id === "p-" + r));
+  $$(".links a").forEach(a => a.classList.toggle("on", a.dataset.r === r));
+  document.title = $("#p-" + r).dataset.title + " · Solana School";
+  $("#links").classList.remove("open");
+  $("#burger").setAttribute("aria-expanded", "false");
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  requestAnimationFrame(observe);
+}
+
+let io;
+function observe() {
+  if (!("IntersectionObserver" in window)) { $$(".rv").forEach(e => e.classList.add("in")); return; }
+  io = io || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+  $$(".page.active .rv:not(.in)").forEach(e => io.observe(e));
+}
+
+$("#burger").addEventListener("click", () => {
+  const o = $("#links").classList.toggle("open");
+  $("#burger").setAttribute("aria-expanded", String(o));
+});
+addEventListener("hashchange", route);
+renderAll();
+route();
+</script>
+</body>
+</html>

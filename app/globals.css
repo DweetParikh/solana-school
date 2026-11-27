@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Design tokens (SPEC §11.2). Values come from docs/deisgn/solana-school-site.html. */
+@theme {
+  --color-bg: #1b1b1b;
+  --color-bg-deep: #151515;
+  --color-bg-raised: #232323;
+  --color-border-subtle: #2e2e2e;
+  --color-line: #3a3a3a;
+  --color-cream: #f4f1ea;
+  --color-muted: #b9b6ae;
+  /* Lightened from the mockup's #77746d so small text passes WCAG AA. */
+  --color-dim: #93908a;
+  --color-green: #2fd38f;
+  --color-green-dark: #1f7a57;
+  --color-yellow: #f3c32c;
+  --color-orange: #d9763a;
+  --color-purple: #9b6bff;
+  --color-ice: #9cc8ff;
+  --color-ink: #0e1a14;
+  --color-neon-green: #14f195;
+  --color-neon-purple: #ab66ff;
+
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --shadow-hard: 3px 3px 0 #000;
+  --shadow-hard-lg: 5px 5px 0 #000;
+  --shadow-card: 6px 6px 0 #0a0a0a;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-bob: bob 7s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+    50% {
+      translate: 0 -9px;
+      rotate: 4deg;
+    }
+  }
+}
+
+/* shadcn/ui semantic names, mapped onto the tokens above. Dark theme only. */
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-cream);
+  --color-card: var(--color-bg-raised);
+  --color-card-foreground: var(--color-cream);
+  --color-primary: var(--color-green);
+  --color-primary-foreground: var(--color-ink);
+  --color-secondary: var(--color-bg-raised);
+  --color-secondary-foreground: var(--color-cream);
+  --color-muted-foreground: var(--color-muted);
+  --color-accent: var(--color-bg-raised);
+  --color-accent-foreground: var(--color-cream);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-green);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-bg);
+    /* Site-wide dot grid */
+    background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+  * {
+    border-color: var(--color-line);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cream);
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  width: min(1180px, 100% - 48px);
+  margin-inline: auto;
+  @media (width < 40rem) {
+    width: min(1180px, 100% - 32px);
+  }
+}
+
+/* BrushHeading: green paint blob with an offset dark-green outline */
+.brush {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding: 0.28em 1em 0.24em;
+  background: var(--color-green);
+  border-radius: 58% 42% 52% 48% / 62% 54% 46% 38%;
+  transform: rotate(-1.6deg);
+}
+.brush::after {
+  content: "";
+  position: absolute;
+  inset: 10px -16px -14px 12px;
+  border: 3px solid var(--color-green-dark);
+  border-radius: 46% 54% 48% 52% / 56% 38% 62% 44%;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

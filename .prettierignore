@@ -1,0 +1,9 @@
+.next/
+node_modules/
+pnpm-lock.yaml
+docs/
+SPEC.md
+AGENTS.md
+drizzle/
+next-env.d.ts
+components/ui/
