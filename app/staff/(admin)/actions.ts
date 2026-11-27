@@ -23,6 +23,10 @@ import { resetFactor } from "@/lib/admin/two-factor";
 import { requireStaff } from "@/lib/auth/require-staff";
 import { CONTENT_TAG } from "@/lib/data/public";
 import { getDb } from "@/lib/db/client";
+import { DIRECT_BATCH, dispatchEmails } from "@/lib/email/dispatch";
+import { pendingEmailIds } from "@/lib/email/outbox";
+import { jobsConfigured } from "@/lib/jobs/inngest";
+import { AnnouncementError, queueAnnouncement } from "@/lib/waitlist";
 
 function target(resourceKey: string, recordId: string | null) {
   const resource = findResource(resourceKey);
@@ -218,4 +222,47 @@ export async function resetAuthenticatorAction(data: FormData) {
     });
     return "reset";
   });
+}
+
+// Waitlist and email
+
+export async function announceAction(data: FormData) {
+  const viewer = await requireStaff("mentor");
+  const cohortId = z.uuid().parse(data.get("cohortId"));
+  const db = getDb();
+  let query: string;
+  try {
+    const ids = await db.transaction(async (tx) => {
+      const queued = await queueAnnouncement(tx, cohortId);
+      await audit(tx, {
+        actorId: viewer.id,
+        action: "waitlist.announce",
+        entityType: "cohort",
+        entityId: cohortId,
+        diff: { queued: queued.length },
+      });
+      return queued;
+    });
+    await dispatchEmails(ids);
+    query = `queued=${ids.length}`;
+  } catch (error) {
+    if (!(error instanceof AnnouncementError)) throw error;
+    query = `error=${encodeURIComponent(error.message)}`;
+  }
+  redirect(staffHref(`/waitlist?${query}`));
+}
+
+export async function sendPendingEmailsAction() {
+  const viewer = await requireStaff("mentor");
+  const db = getDb();
+  const ids = await pendingEmailIds(db, 500);
+  await audit(db, {
+    actorId: viewer.id,
+    action: "email.retry",
+    entityType: "email_outbox",
+    diff: { count: ids.length },
+  });
+  await dispatchEmails(ids);
+  const now = jobsConfigured ? ids.length : Math.min(ids.length, DIRECT_BATCH);
+  redirect(staffHref(`/emails?started=${now}`));
 }

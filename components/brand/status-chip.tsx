@@ -21,7 +21,7 @@ const statuses = {
   under_review: ["Under review", "warn"],
   accepted: ["Accepted", "good"],
   waitlisted: ["Waitlisted", "info"],
-  rejected: ["Rejected", "attention"],
+  rejected: ["Not accepted", "attention"],
   // certificates
   queued: ["Queued", "neutral"],
   uploading: ["Uploading", "info"],

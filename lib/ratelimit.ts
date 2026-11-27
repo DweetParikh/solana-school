@@ -9,6 +9,11 @@ const limits = {
   login: { max: 10, windowSeconds: 600 },
   siwsNonce: { max: 20, windowSeconds: 600 },
   staffCode: { max: 5, windowSeconds: 600 },
+  /** Per address, so the form can't be used to flood someone's inbox. */
+  waitlistEmail: { max: 3, windowSeconds: 3600 },
+  application: { max: 20, windowSeconds: 600 },
+  checkIn: { max: 10, windowSeconds: 600 },
+  joinLink: { max: 30, windowSeconds: 600 },
 };
 
 const shared =

@@ -73,9 +73,13 @@ function Control({
         <input
           {...common}
           type={
-            { number: "number", date: "date", datetime: "datetime-local", url: "url" }[
-              field.type as string
-            ] ?? "text"
+            {
+              number: "number",
+              date: "date",
+              datetime: "datetime-local",
+              localtime: "datetime-local",
+              url: "url",
+            }[field.type as string] ?? "text"
           }
           defaultValue={textValue}
         />
@@ -90,6 +94,7 @@ export function Editor({
   uploads,
   drafts,
   isNew,
+  preview = true,
 }: {
   fields: Field[];
   values: FormValues;
@@ -97,6 +102,8 @@ export function Editor({
   uploads: boolean;
   drafts: boolean;
   isNew: boolean;
+  /** False for records with no preview page. */
+  preview?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(action, {});
   const current = state.values ?? values;
@@ -197,15 +204,17 @@ export function Editor({
             >
               {isNew ? "Create" : "Save"}
             </button>
-            <button
-              type="submit"
-              name="intent"
-              value="preview"
-              disabled={pending}
-              className={buttonClass}
-            >
-              {isNew ? "Create & preview" : "Save & preview"}
-            </button>
+            {preview && (
+              <button
+                type="submit"
+                name="intent"
+                value="preview"
+                disabled={pending}
+                className={buttonClass}
+              >
+                {isNew ? "Create & preview" : "Save & preview"}
+              </button>
+            )}
           </>
         )}
         {pending && (

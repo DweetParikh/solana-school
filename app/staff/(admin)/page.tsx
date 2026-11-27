@@ -30,7 +30,11 @@ export default async function Page() {
   ]);
 
   const tiles = [
-    { label: "Pending applications", value: applications },
+    {
+      label: "Pending applications",
+      value: applications,
+      href: staffHref("/applications"),
+    },
     { label: "PRs waiting for review", value: submissions },
     {
       label: "Reviews to moderate",
@@ -62,7 +66,13 @@ export default async function Page() {
         <ul className="mt-3 space-y-2">
           {sessions.map((session) => (
             <li key={session.id} className={cardClass}>
-              <b>{session.title}</b> · <LocalTime iso={session.startsAt.toISOString()} />
+              <Link
+                href={staffHref(`/sessions/${session.id}/attendance`)}
+                className="font-bold underline hover:text-green"
+              >
+                {session.title}
+              </Link>{" "}
+              · <LocalTime iso={session.startsAt.toISOString()} />
             </li>
           ))}
         </ul>

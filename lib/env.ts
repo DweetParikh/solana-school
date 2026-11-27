@@ -27,6 +27,11 @@ const schema = z.object({
   SUPABASE_URL: optional(z.url()),
   UPSTASH_REDIS_REST_URL: optional(z.url()),
   UPSTASH_REDIS_REST_TOKEN: optional(z.string()),
+  RESEND_API_KEY: optional(z.string()),
+  EMAIL_FROM: optional(z.string()),
+  INNGEST_EVENT_KEY: optional(z.string()),
+  INNGEST_SIGNING_KEY: optional(z.string()),
+  INNGEST_DEV: optional(z.string()),
 });
 
 const parsed = schema.parse({
@@ -47,6 +52,11 @@ const parsed = schema.parse({
   SUPABASE_URL: process.env.SUPABASE_URL,
   UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
   UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
+  RESEND_API_KEY: process.env.RESEND_API_KEY,
+  EMAIL_FROM: process.env.EMAIL_FROM,
+  INNGEST_EVENT_KEY: process.env.INNGEST_EVENT_KEY,
+  INNGEST_SIGNING_KEY: process.env.INNGEST_SIGNING_KEY,
+  INNGEST_DEV: process.env.INNGEST_DEV,
 });
 
 /** A short secret could be guessed and used to forge sessions, so it counts as unset. */

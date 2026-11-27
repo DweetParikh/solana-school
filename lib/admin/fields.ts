@@ -10,6 +10,8 @@ export type Field = {
   | { type: "text" | "textarea" | "markdown" | "url" | "image" | "date" }
   /** Entered and shown in UTC, so it means the same to every admin. */
   | { type: "datetime" }
+  /** A clock time whose timezone is chosen in another field. Kept as typed. */
+  | { type: "localtime" }
   | { type: "number" }
   | { type: "checkbox" }
   /** One item per line. */

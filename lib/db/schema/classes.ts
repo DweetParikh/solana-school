@@ -48,6 +48,8 @@ export const applications = pgTable(
     status: applicationStatus("status").notNull().default("draft"),
     decidedBy: staffRef("decided_by"),
     decidedAt: timestamptz("decided_at"),
+    /** When it was first sent in. Null while still a draft. */
+    submittedAt: timestamptz("submitted_at"),
   },
   (t) => [unique("applications_unique").on(t.cohortId, t.userId)],
 ).enableRLS();
@@ -87,6 +89,8 @@ export const classSessions = pgTable(
     title: text("title").notNull(),
     startsAt: timestamptz("starts_at").notNull(),
     durationMin: integer("duration_min").notNull(),
+    /** The zone staff scheduled it in, so editing shows the time they typed. */
+    timezone: text("timezone").notNull().default("UTC"),
     /** Never select this in public queries. */
     meetUrl: text("meet_url"),
     isDemoDay: boolean("is_demo_day").notNull().default(false),

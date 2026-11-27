@@ -35,6 +35,8 @@ export const users = pgTable("users", {
   staffRole: staffRole("staff_role"),
   staff2faEnabled: boolean("staff_2fa_enabled").notNull().default(false),
   leaderboardOptOut: boolean("leaderboard_opt_out").notNull().default(false),
+  /** Raising this cancels the user's private calendar link and issues a new one. */
+  calendarVersion: integer("calendar_version").notNull().default(0),
 }).enableRLS();
 
 const userRef = () =>

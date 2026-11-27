@@ -11,7 +11,9 @@ the design references are in `docs/deisgn/`.
 | 4. Public pages                           | Done: home, class pages, syllabus, updates, reviews, people, FAQ and waitlist signup.                                                                                         |
 | 5. Sign-in                                | Built: GitHub, X, Google, Solana wallet, account linking and route protection. The OAuth providers need keys and haven't been tried against the real services.                |
 | 6. Staff area                             | Built: hidden sign-in with authenticator, content editors, drafts, uploads, waitlist export, staff roles and audit log. Not yet tried in a browser with a real staff account. |
-| 7–14                                      | Not started. `/schedule` and `/apply` are "coming soon" pages.                                                                                                                |
+| 7. Admissions                             | Built: apply form, review queue, decisions, emails, double opt-in waitlist and announcements. Tested automatically; real Resend and Inngest accounts haven't been tried.      |
+| 8. Schedule and attendance                | Built: sessions, local times, gated Join Meet, check-in, TA marks and calendar feeds. Tested automatically.                                                                   |
+| 9–14                                      | Not started.                                                                                                                                                                  |
 
 ## Sign-in
 
@@ -83,14 +85,86 @@ Without these, image fields still accept a public Supabase Storage address.
   `proxy.ts` only adds the early 404.
 - Someone whose access was removed during a live session gets the not-found page with status
   200, not 404, because the early check doesn't query the database. They get no content.
-- Staff & roles, content and exports are mentor-only. TAs see the overview until phases 7–9
-  add their class-running tools.
+- Staff & roles, content, the waitlist and emails are mentor-only. TAs see the overview,
+  applications, sessions and attendance; phase 9 adds assignments.
 - Changes, uploads, exports and staff sign-ins are recorded in the audit log.
+
+## Admissions and email
+
+Run `pnpm db:migrate` once to add what this needs.
+
+### Opening applications
+
+In the staff area, edit a class under **Classes**: set its status to **applications open**,
+optionally with open and close times (UTC), and publish. `/apply` takes applications for that
+class (the homepage's class first, if several are open). Applicants must sign in and have
+GitHub linked.
+
+### Reviewing
+
+**Applications** lists everything submitted; drafts stay private. TAs can read and comment.
+Only mentors can mark as under review, accept, waitlist or reject. A decision emails the
+applicant straight away, and accepting adds them to the class as a student. Changing an
+acceptance marks their place as dropped.
+
+### Announcing
+
+**Waitlist** → **Send announcement** emails confirmed, subscribed addresses that signed up for
+that class or for no particular class. Nobody gets the same class announcement twice.
+Signups made before this phase are unconfirmed: those people need to sign up again.
+
+### Email delivery
+
+Every email is saved to `email_outbox` before it's sent. **Emails** in the staff area shows
+what happened and can resend what's waiting or failed.
+
+| Setup                             | What happens                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------------- |
+| No `RESEND_API_KEY`, `pnpm dev`   | Nothing is sent. Each email, links included, is printed in the terminal.        |
+| No `RESEND_API_KEY`, production   | Emails are marked failed.                                                       |
+| `RESEND_API_KEY` and `EMAIL_FROM` | Sent through Resend. Sending to other people needs a domain verified in Resend. |
+
+**Inngest** (background jobs with automatic retries) is recommended in production: set
+`INNGEST_EVENT_KEY` and `INNGEST_SIGNING_KEY`, and register
+`https://<your-domain>/api/inngest` in Inngest. Without it, emails are sent right after each
+request, 40 at a time, and failures are retried from the **Emails** page. To try Inngest
+locally, set `INNGEST_DEV=1` and run `npx inngest-cli@latest dev -u
+http://localhost:3000/api/inngest`.
+
+`NEXT_PUBLIC_SITE_URL` is used to build the links in emails. Changing `AUTH_SECRET` breaks
+links already sent.
+
+## Schedule and attendance
+
+Run `pnpm db:migrate` once to add what this needs.
+
+**Staff → Sessions & attendance** (TAs and mentors) creates sessions: class, week, title, time
+and the timezone that time is in, length, Google Meet link and the Demo Day flag. Visitors see
+times in their own timezone.
+
+- **Join Google Meet** works for people with a place in the class (accepted students, and its
+  TAs and hosts) and for staff signed in to the staff area, from 10 minutes before the start
+  until the end. Everyone else sees "Students only". The link is looked up on the server when
+  the button is pressed.
+- **Check in** is for the class's current students, during the same window. It never replaces
+  a mark a TA has made.
+- **Attendance** lets staff mark present, absent or excused. A session with recorded
+  attendance can't be deleted or moved to another class.
+- **Percentage:** sessions attended out of finished sessions, leaving out excused ones, rounded
+  down. A finished session with no mark counts as missed.
+
+**Calendars:** `/schedule.ics?cohort=<slug>` is public and has no Meet links. Students also get
+a private subscription link on `/schedule`, which includes them. It works without signing in,
+so it's a secret: **Reset link** cancels it. Once someone has copied a Meet link or imported
+the private feed, removing them from the class can't take back what they already have.
+Use Google Meet's own admission controls for the room itself.
 
 ## Known limits
 
 - `pnpm build` needs `DATABASE_URL`, because pages are prerendered from the database.
-- Waitlist signups are stored unconfirmed. The confirmation email arrives with phase 7.
+- Session materials (slides, code, links) arrive with the student archive in phase 10.
+- Attendance doesn't award leaderboard points yet.
+- Accepting an applicant doesn't change their Discord role yet. Role sync arrives in phase 12.
 - Without Upstash credentials, rate limits are kept per server instance. Set them in production.
 - An unknown class, update or profile shows "not found" with `noindex`, but status 200,
   because the page has already started streaming.
@@ -138,6 +212,9 @@ Every table must call `.enableRLS()`; a test checks this.
   and the `admin.<domain>` subdomain option isn't either; use `STAFF_PATH`.
 - **Markdown** is edited in a plain text box, checked with Preview, not a rich editor.
 - **`content_drafts`** is an extra table, for drafts of content that is already live.
+- **`email_outbox`** is an extra table, so an email is never queued twice and can be retried.
+- **Announcements** are one background job per recipient, not a single batch job, so a failure
+  retries only that address.
 - **Spring and summer** use a sparkle sticker, since there is no art for them yet.
 - **Next.js 16** uses Cache Components and renames middleware to `proxy.ts`. Read
   `node_modules/next/dist/docs/` before adding data fetching or the §4.4 route protection.

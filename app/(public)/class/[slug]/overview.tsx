@@ -62,19 +62,26 @@ export async function Overview({ cohort, copy }: { cohort: SiteCohort; copy: Sit
 
       <Section title="Schedule">
         {sessions.length > 0 ? (
-          <ul className="space-y-3">
-            {sessions.map((session) => (
-              <li key={session.id}>
-                <SessionCard
-                  title={session.title}
-                  week={session.week}
-                  startsAt={session.startsAt.toISOString()}
-                  durationMin={session.durationMin}
-                  isDemoDay={session.isDemoDay}
-                />
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="space-y-3">
+              {sessions.map((session) => (
+                <li key={session.id}>
+                  <SessionCard
+                    title={session.title}
+                    week={session.week}
+                    startsAt={session.startsAt.toISOString()}
+                    durationMin={session.durationMin}
+                    isDemoDay={session.isDemoDay}
+                  />
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <PillButton href={`/schedule?cohort=${cohort.slug}`} variant="secondary">
+                Students: join and check in →
+              </PillButton>
+            </div>
+          </>
         ) : (
           <EmptyState title="Dates coming soon">
             The session schedule will be announced here and on Discord.

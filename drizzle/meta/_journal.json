@@ -15,6 +15,20 @@
       "when": 1795778648315,
       "tag": "0001_talented_toad",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795785292671,
+      "tag": "0002_gray_silverclaw",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795787471637,
+      "tag": "0003_cynical_maginty",
+      "breakpoints": true
     }
   ]
 }

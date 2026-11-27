@@ -275,12 +275,28 @@ describe("every staff entry point checks the role itself", () => {
     expect(readFileSync(path.join(root, file), "utf8")).toMatch(/await requireStaff\(/);
   });
 
-  it("every admin server action calls requireStaff", () => {
-    const source = readFileSync(path.join(root, "actions.ts"), "utf8");
-    const bodies = source.split(/^export async function /m).slice(1);
-    expect(bodies.length).toBeGreaterThanOrEqual(9);
+  /** The only actions a TA may run. Adding to this list is a permissions decision. */
+  const taActions = [
+    "addCommentAction",
+    "saveSessionAction",
+    "deleteSessionAction",
+    "saveAttendanceAction",
+  ];
+
+  it("every admin server action checks the role, and only the listed ones admit TAs", () => {
+    const bodies = readdirSync(root, { recursive: true, encoding: "utf8" })
+      .filter((file) => file.endsWith("actions.ts"))
+      .flatMap((file) =>
+        readFileSync(path.join(root, file), "utf8")
+          .split(/^export async function /m)
+          .slice(1),
+      );
+    expect(bodies.length).toBeGreaterThanOrEqual(14);
     for (const body of bodies) {
-      expect(body, body.slice(0, 40)).toMatch(/await requireStaff\("mentor"\)/);
+      const name = body.slice(0, body.indexOf("("));
+      const role = taActions.includes(name) ? "ta" : "mentor";
+      // The first role check in the function is the one that guards it.
+      expect(/await requireStaff\("(\w+)"\)/.exec(body)?.[1], name).toBe(role);
     }
   });
 
@@ -290,10 +306,18 @@ describe("every staff entry point checks the role itself", () => {
     }
   });
 
-  it("only the overview is open to TAs", () => {
-    const open = files.filter((file) =>
-      readFileSync(path.join(root, file), "utf8").includes('requireStaff("ta")'),
-    );
-    expect(open).toEqual(["page.tsx"]);
+  it("only the overview, applications and sessions are open to TAs", () => {
+    const open = files
+      .filter((file) => readFileSync(path.join(root, file), "utf8").includes('requireStaff("ta")'))
+      .map((file) => file.split(path.sep).join("/"))
+      .sort();
+    expect(open).toEqual([
+      "applications/[id]/page.tsx",
+      "applications/page.tsx",
+      "page.tsx",
+      "sessions/[id]/attendance/page.tsx",
+      "sessions/[id]/page.tsx",
+      "sessions/page.tsx",
+    ]);
   });
 });

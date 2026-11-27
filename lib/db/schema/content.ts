@@ -253,6 +253,37 @@ export const reviews = pgTable(
 ).enableRLS();
 
 // Ops
+export const emailStatus = pgEnum("email_status", [
+  "queued",
+  "sending",
+  "sent",
+  /** No email service in development: the message was printed to the terminal instead. */
+  "logged",
+  "failed",
+  "cancelled",
+]);
+
+/**
+ * Not in SPEC §7. Every email is recorded before it is sent, so the same one can never be
+ * queued twice, a failure can be retried, and staff can see what happened (§13).
+ */
+export const emailOutbox = pgTable(
+  "email_outbox",
+  {
+    ...base(),
+    /** Identifies the reason for sending, e.g. "application-received:<id>". */
+    dedupeKey: text("dedupe_key").notNull().unique(),
+    toEmail: text("to_email").notNull(),
+    template: text("template").notNull(),
+    props: jsonb("props").$type<Record<string, unknown>>().notNull(),
+    status: emailStatus("status").notNull().default("queued"),
+    attempts: integer("attempts").notNull().default(0),
+    error: text("error"),
+    sentAt: timestamptz("sent_at"),
+  },
+  (t) => [index("email_outbox_status_idx").on(t.status, t.createdAt)],
+).enableRLS();
+
 /**
  * Not in SPEC §7, but §6.15 needs it: unpublished changes to content that is already
  * live and has no publish flag of its own (classes and the homepage).

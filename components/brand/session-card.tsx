@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { LocalTime } from "./local-time";
 import { PillButton } from "./pill-button";
+import { StatusChip } from "./status-chip";
 
 export type JoinState = "open" | "not_yet" | "ended" | "students_only";
 
@@ -24,8 +25,9 @@ export function SessionCard({
   isNext = false,
   joinState,
   joinAction,
+  showCheckIn = true,
   checkInAction,
-  checkedIn = false,
+  attendance,
 }: {
   title: string;
   week: number;
@@ -36,8 +38,10 @@ export function SessionCard({
   /** Omit on public lists where the join window isn't evaluated. */
   joinState?: JoinState;
   joinAction?: () => Promise<void>;
+  showCheckIn?: boolean;
   checkInAction?: () => Promise<void>;
-  checkedIn?: boolean;
+  /** The viewer's own mark, once there is one. */
+  attendance?: "present" | "absent" | "excused";
 }) {
   return (
     <article
@@ -58,24 +62,28 @@ export function SessionCard({
         </p>
       </div>
       {joinState && (
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <form action={joinAction}>
             <PillButton type="submit" size="sm" disabled={joinState !== "open"}>
               {joinLabels[joinState]}
             </PillButton>
           </form>
-          {joinState !== "students_only" && (
-            <form action={checkInAction}>
-              <PillButton
-                type="submit"
-                variant="secondary"
-                size="sm"
-                disabled={checkedIn || joinState !== "open"}
-              >
-                {checkedIn ? "Checked in ✓" : "Check in"}
-              </PillButton>
-            </form>
-          )}
+          {joinState !== "students_only" &&
+            showCheckIn &&
+            (attendance && attendance !== "present" ? (
+              <StatusChip status={attendance} />
+            ) : (
+              <form action={checkInAction}>
+                <PillButton
+                  type="submit"
+                  variant="secondary"
+                  size="sm"
+                  disabled={attendance === "present" || joinState !== "open"}
+                >
+                  {attendance === "present" ? "Checked in ✓" : "Check in"}
+                </PillButton>
+              </form>
+            ))}
         </div>
       )}
     </article>

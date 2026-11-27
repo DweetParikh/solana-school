@@ -9,10 +9,18 @@ import type { Viewer } from "@/lib/auth/roles";
 
 function sections(role: Viewer["staffRole"]): DocsSection[] {
   const overview = { items: [{ label: "Overview", href: staffHref() }] };
-  // TAs get the overview now; their class-running sections arrive in phases 7–9.
-  if (role !== "mentor") return [overview];
+  const classroom = {
+    title: "Class",
+    items: [
+      { label: "Sessions & attendance", href: staffHref("/sessions") },
+      { label: "Applications", href: staffHref("/applications") },
+    ],
+  };
+  // The rest of the TAs' class-running sections arrive in phase 9.
+  if (role !== "mentor") return [overview, classroom];
   return [
     overview,
+    classroom,
     {
       title: "Content",
       items: resources.map((r) => ({ label: r.title, href: staffHref(`/${r.key}`) })),
@@ -21,6 +29,7 @@ function sections(role: Viewer["staffRole"]): DocsSection[] {
       title: "Admin",
       items: [
         { label: "Waitlist", href: staffHref("/waitlist") },
+        { label: "Emails", href: staffHref("/emails") },
         { label: "Staff & roles", href: staffHref("/access") },
         { label: "Audit log", href: staffHref("/audit") },
       ],

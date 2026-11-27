@@ -12,6 +12,7 @@ const TAKEN = [
   "settings",
   "syllabus",
   "updates",
+  "waitlist",
 ];
 
 /** A single segment like "/staff". Anything unusable falls back to the default. */
