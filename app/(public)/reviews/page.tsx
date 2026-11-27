@@ -45,7 +45,7 @@ export default async function Page({ searchParams }: PageProps<"/reviews">) {
         highlight={copy.reviewsHighlight}
         subtext={copy.reviewsSubtext}
       >
-        <PillButton href="/login">{copy.reviewsButton} →</PillButton>
+        <PillButton href="/dashboard/review">{copy.reviewsButton} →</PillButton>
         <p className="mt-3 text-sm text-muted">Alumni can post a review after signing in.</p>
       </PageHero>
       <Marquee phrases={current?.marqueePhrases ?? []} />

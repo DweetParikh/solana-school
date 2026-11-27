@@ -21,3 +21,25 @@ export function sniffImage(bytes: Uint8Array) {
   }
   return null;
 }
+
+const zipBased: Record<string, string> = {
+  zip: "application/zip",
+  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+};
+
+/**
+ * Session materials: PDF, images, and ZIP-based files. The contents decide; the name only
+ * chooses between formats that are all ZIP files inside.
+ */
+export function sniffMaterial(bytes: Uint8Array, name: string) {
+  if (startsWith(bytes, [0x25, 0x50, 0x44, 0x46, 0x2d])) {
+    return { type: "application/pdf", extension: "pdf" };
+  }
+  if (startsWith(bytes, [0x50, 0x4b, 0x03, 0x04])) {
+    const claimed = name.slice(name.lastIndexOf(".") + 1).toLowerCase();
+    const extension = Object.hasOwn(zipBased, claimed) ? claimed : "zip";
+    return { type: zipBased[extension]!, extension };
+  }
+  return sniffImage(bytes);
+}

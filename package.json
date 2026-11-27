@@ -17,6 +17,7 @@
     "staff": "tsx --env-file-if-exists=.env.local scripts/staff.ts"
   },
   "dependencies": {
+    "@calcom/embed-react": "^1.5.3",
     "@noble/curves": "^2.4.0",
     "@octokit/app": "^16.1.4",
     "@octokit/webhooks": "^14.2.0",

@@ -145,10 +145,8 @@ async function Assignment({ params }: Pick<PageProps<"/dashboard/assignments/[id
 
 export default function Page({ params }: PageProps<"/dashboard/assignments/[id]">) {
   return (
-    <div className="wrap max-w-3xl! pt-14">
-      <Suspense fallback={<PageLoading />}>
-        <Assignment params={params} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<PageLoading />}>
+      <Assignment params={params} />
+    </Suspense>
   );
 }

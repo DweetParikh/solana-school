@@ -289,6 +289,11 @@ describe("every staff entry point checks the role itself", () => {
     "rematchUnmatchedAction",
     "dismissUnmatchedAction",
     "retryEventsAction",
+    "addMaterialAction",
+    "publishMaterialAction",
+    "deleteMaterialAction",
+    // A TA may only change their own link: the action checks that after the role.
+    "saveCalLinkAction",
   ];
 
   it("every admin server action checks the role, and only the listed ones admit TAs", () => {
@@ -324,10 +329,12 @@ describe("every staff entry point checks the role itself", () => {
       "applications/page.tsx",
       "assignments/[id]/page.tsx",
       "assignments/page.tsx",
+      "office-hours/page.tsx",
       "page.tsx",
       "sessions/[id]/attendance/page.tsx",
       "sessions/[id]/page.tsx",
       "sessions/page.tsx",
+      "students/page.tsx",
       "submissions/[id]/page.tsx",
       "submissions/page.tsx",
       "submissions/unmatched/page.tsx",

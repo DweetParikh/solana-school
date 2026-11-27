@@ -36,6 +36,13 @@
       "when": 1795791418562,
       "tag": "0004_vengeful_tigra",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795806399318,
+      "tag": "0005_backfill_attendance_points",
+      "breakpoints": true
     }
   ]
 }

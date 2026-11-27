@@ -16,6 +16,8 @@ function sections(role: Viewer["staffRole"]): DocsSection[] {
       { label: "Applications", href: staffHref("/applications") },
       { label: "Assignments", href: staffHref("/assignments") },
       { label: "Pull requests", href: staffHref("/submissions") },
+      { label: "Students", href: staffHref("/students") },
+      { label: "Office hours", href: staffHref("/office-hours") },
     ],
   };
   if (role !== "mentor") return [overview, classroom];

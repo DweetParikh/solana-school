@@ -47,10 +47,8 @@ async function Assignments() {
 
 export default function Page() {
   return (
-    <div className="wrap max-w-3xl! pt-14">
-      <Suspense fallback={<PageLoading />}>
-        <Assignments />
-      </Suspense>
-    </div>
+    <Suspense fallback={<PageLoading />}>
+      <Assignments />
+    </Suspense>
   );
 }

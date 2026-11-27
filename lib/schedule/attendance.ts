@@ -3,6 +3,7 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { audit } from "../admin/audit";
 import type { Db } from "../db/queries/public";
 import * as s from "../db/schema";
+import { setAttendancePoints } from "../rewards/points";
 import { liveWindow, type SessionTiming } from "./time";
 
 export const attendanceStatuses = s.attendanceStatus.enumValues;
@@ -138,7 +139,14 @@ export function markAttendance(db: Db, sessionId: string, marks: Mark[], actorId
       throw new AttendanceError("One of those people isn't a student of this class.");
     }
 
+    const { cohortId } = roster.session;
     for (const { userId, status } of marks) {
+      await setAttendancePoints(tx, {
+        userId,
+        sessionId,
+        cohortId,
+        present: status === "present",
+      });
       const target = and(eq(s.attendance.sessionId, sessionId), eq(s.attendance.userId, userId));
       if (status === null) {
         await tx.delete(s.attendance).where(target);

@@ -14,6 +14,9 @@ const limits = {
   application: { max: 20, windowSeconds: 600 },
   checkIn: { max: 10, windowSeconds: 600 },
   joinLink: { max: 30, windowSeconds: 600 },
+  profile: { max: 20, windowSeconds: 600 },
+  review: { max: 10, windowSeconds: 600 },
+  project: { max: 30, windowSeconds: 600 },
 };
 
 const shared =

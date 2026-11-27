@@ -5,6 +5,7 @@
 import { and, asc, eq, gt, inArray, ne } from "drizzle-orm";
 import type { Db } from "../db/queries/public";
 import * as s from "../db/schema";
+import { setAttendancePoints } from "../rewards/points";
 import { liveWindow, windowState } from "./time";
 
 type Membership = { role: string; status: string };
@@ -88,12 +89,21 @@ export async function checkIn(
   }
   const state = windowState(session, now);
   if (state !== "open") return state;
-  const created = await db
-    .insert(s.attendance)
-    .values({ sessionId, userId, status: "present", method: "self", checkedInAt: now })
-    .onConflictDoNothing()
-    .returning({ id: s.attendance.id });
-  return created.length > 0 ? "checked_in" : "already";
+  return db.transaction(async (tx) => {
+    const created = await tx
+      .insert(s.attendance)
+      .values({ sessionId, userId, status: "present", method: "self", checkedInAt: now })
+      .onConflictDoNothing()
+      .returning({ id: s.attendance.id });
+    if (created.length === 0) return "already" as const;
+    await setAttendancePoints(tx, {
+      userId,
+      sessionId,
+      cohortId: session.cohortId,
+      present: true,
+    });
+    return "checked_in" as const;
+  });
 }
 
 /** The viewer's own marks, by session id. */

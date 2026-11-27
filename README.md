@@ -5,16 +5,17 @@ the design references are in `docs/deisgn/`.
 
 ## Status (SPEC §14)
 
-| Phase                                     | State                                                                                                                                                                             |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1–3. Scaffold, brand components, database | Done.                                                                                                                                                                             |
-| 4. Public pages                           | Done: home, class pages, syllabus, updates, reviews, people, FAQ and waitlist signup.                                                                                             |
-| 5. Sign-in                                | Built: GitHub, X, Google, Solana wallet, account linking and route protection. The OAuth providers need keys and haven't been tried against the real services.                    |
-| 6. Staff area                             | Built: hidden sign-in with authenticator, content editors, drafts, uploads, waitlist export, staff roles and audit log. Not yet tried in a browser with a real staff account.     |
-| 7. Admissions                             | Built: apply form, review queue, decisions, emails, double opt-in waitlist and announcements. Tested automatically; real Resend and Inngest accounts haven't been tried.          |
-| 8. Schedule and attendance                | Built: sessions, local times, gated Join Meet, check-in, TA marks and calendar feeds. Tested automatically.                                                                       |
-| 9. Assignments                            | Built: assignment pages, GitHub webhooks, matching, review queue, approve and request changes, feedback and points. Tested against a fake GitHub; not yet with a real GitHub App. |
-| 10–14                                     | Not started.                                                                                                                                                                      |
+| Phase                                     | State                                                                                                                                                                              |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1–3. Scaffold, brand components, database | Done.                                                                                                                                                                              |
+| 4. Public pages                           | Done: home, class pages, syllabus, updates, reviews, people, FAQ and waitlist signup.                                                                                              |
+| 5. Sign-in                                | Built: GitHub, X, Google, Solana wallet, account linking and route protection. The OAuth providers need keys and haven't been tried against the real services.                     |
+| 6. Staff area                             | Built: hidden sign-in with authenticator, content editors, drafts, uploads, waitlist export, staff roles and audit log. Not yet tried in a browser with a real staff account.      |
+| 7. Admissions                             | Built: apply form, review queue, decisions, emails, double opt-in waitlist and announcements. Tested automatically; real Resend and Inngest accounts haven't been tried.           |
+| 8. Schedule and attendance                | Built: sessions, local times, gated Join Meet, check-in, TA marks and calendar feeds. Tested automatically.                                                                        |
+| 9. Assignments                            | Built: assignment pages, GitHub webhooks, matching, review queue, approve and request changes, feedback and points. Tested against a fake GitHub; not yet with a real GitHub App.  |
+| 10. Student area                          | Built: dashboard with progress and certificate checklist, materials, office hours, leaderboard, Demo Day projects, alumni profiles, reviews, and graduation. Tested automatically. |
+| 11–14                                     | Not started.                                                                                                                                                                       |
 
 ## Sign-in
 
@@ -87,7 +88,8 @@ Without these, image fields still accept a public Supabase Storage address.
 - Someone whose access was removed during a live session gets the not-found page with status
   200, not 404, because the early check doesn't query the database. They get no content.
 - Staff & roles, content, the waitlist and emails are mentor-only. TAs see the overview,
-  applications, sessions, attendance, assignments and pull requests.
+  applications, sessions, attendance, assignments, pull requests, student progress and their own
+  office-hours link.
 - Changes, uploads, exports and staff sign-ins are recorded in the audit log.
 
 ## Admissions and email
@@ -237,11 +239,51 @@ site directly.
 - **Points** are awarded once per assignment.
 - **Emails** go out for "approved" and "changes requested".
 
+## Student area
+
+Run `pnpm db:migrate` once: it gives points for attendance recorded earlier.
+
+- **Dashboard:** next session, assignments due, and for each class the attendance percentage,
+  leaderboard rank and certificate checklist; plus badges and recent updates.
+- **Certificate checklist:** every published _required_ assignment approved, attendance at the
+  class's threshold, a Demo Day marked present, and a wallet linked. Before any required
+  assignment is published, that line isn't ticked (unless the class is completed). During a
+  class, attendance reads "so far".
+- **Points:** an approved assignment earns its own points, and each session marked present
+  earns 5. Changing a mark takes the points back.
+- **Leaderboard:** for students of the class. Hiding your name shows "Anonymous builder" and
+  hides your badges; your rank and points stay.
+- **Graduating:** **Staff → Students** shows each student's checklist. Mentors can graduate
+  anyone, with a warning if requirements are missing, and can undo it.
+- **Alumni** can edit their profile (public only if they tick it, and then changes are live
+  at once) and write one review per class. A new or edited review waits for moderation.
+- **Demo Day:** one project per student per class, shared by the team. Students save drafts
+  and submit; mentors publish and set placements in **Demo Day showcase**. Published projects
+  are locked for students. A class page shows its gallery once the class is **completed**; a
+  project also shows on its builders' visible alumni profiles.
+- **Office hours:** **Staff → Office hours** takes a Cal.com link (TAs their own, mentors
+  anyone's). Cal.com's script loads only when a student presses **Book a time**.
+
+### Session materials
+
+Add them on a session's edit page. Links work with no setup. To upload files:
+
+1. In Supabase, **Storage → New bucket**, name it `materials`, and leave **Public bucket off**.
+2. Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`. The service role key
+   can do anything in your project: never share it or give it a `NEXT_PUBLIC_` name.
+
+The site checks that the bucket is private before uploading. Downloads check the person's
+place in the class, then use a link that expires after a minute. Files can be 4 MB at most.
+
 ## Known limits
 
 - `pnpm build` needs `DATABASE_URL`, because pages are prerendered from the database.
-- Session materials (slides, code, links) arrive with the student archive in phase 10.
-- Attendance doesn't award leaderboard points yet. Approved assignments do.
+- Badges can't be defined or awarded yet (phase 11); the dashboard and leaderboard show any
+  that exist. The certificate page also arrives then.
+- A profile staff created for a past alumnus can't be connected to that person's account.
+- If a mentor hides an alumni profile, its owner can make it visible again.
+- Students can't upload photos for profiles or projects; staff can add them.
+- Deleting a whole session leaves its uploaded files in Storage. They stay private.
 - An approval can't be undone from the site.
 - Without Inngest, a failed GitHub event isn't retried automatically: use **Retry unprocessed
   events** on the Pull requests page.

@@ -294,14 +294,19 @@ export const projects = defineResource({
   save: async (db, id, { members, ...data }) => {
     let projectId = id;
     // A member's link to a user account must survive an edit that keeps their name.
-    const previous = new Map<string, string | null>();
+    // Namesakes are matched in order, so each keeps their own account.
+    const previous = new Map<string, (string | null)[]>();
     if (projectId) {
       await db.update(s.demoProjects).set(data).where(eq(s.demoProjects.id, projectId));
       const removed = await db
         .delete(s.demoProjectMembers)
         .where(eq(s.demoProjectMembers.projectId, projectId))
         .returning();
-      for (const member of removed) previous.set(member.displayName, member.userId);
+      removed.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+      for (const member of removed) {
+        const sameName = previous.get(member.displayName) ?? [];
+        previous.set(member.displayName, [...sameName, member.userId]);
+      }
     } else {
       const [row] = await db.insert(s.demoProjects).values(data).returning();
       projectId = row!.id;
@@ -313,7 +318,7 @@ export const projects = defineResource({
         members.map((displayName, i) => ({
           projectId,
           displayName,
-          userId: previous.get(displayName) ?? null,
+          userId: previous.get(displayName)?.shift() ?? null,
           createdAt: new Date(start + i),
         })),
       );

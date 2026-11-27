@@ -3,15 +3,24 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { ConfirmButton } from "@/components/admin/confirm-button";
 import { Editor } from "@/components/admin/editor";
+import { MaterialsPanel } from "@/components/admin/materials-panel";
 import { AdminShell } from "@/components/admin/shell";
 import { buttonClass, dangerButtonClass } from "@/components/admin/ui";
 import { staffHref } from "@/lib/admin/href";
 import { classSessions } from "@/lib/admin/resources/sessions";
+import { uploadsConfigured } from "@/lib/admin/storage";
 import { requireStaff } from "@/lib/auth/require-staff";
+import { listMaterials } from "@/lib/coursework/materials";
 import { getDb } from "@/lib/db/client";
 import { deleteSessionAction, saveSessionAction } from "../actions";
 
 const blank = { week: "1", durationMin: "90", timezone: "UTC" };
+const materialNotices: Record<string, string> = {
+  added: "Material added.",
+  published: "Students can see it now.",
+  hidden: "Hidden from students.",
+  deleted: "Material deleted.",
+};
 
 export default async function Page({ params, searchParams }: PageProps<"/staff/sessions/[id]">) {
   const viewer = await requireStaff("ta");
@@ -24,7 +33,8 @@ export default async function Page({ params, searchParams }: PageProps<"/staff/s
     isNew ? null : classSessions.load(db, id),
   ]);
   if (!isNew && !live) notFound();
-  const { done, error } = await searchParams;
+  const { done, error, material } = await searchParams;
+  const materials = isNew ? [] : await listMaterials(db, id);
 
   return (
     <AdminShell
@@ -50,6 +60,11 @@ export default async function Page({ params, searchParams }: PageProps<"/staff/s
           Saved. The schedule now shows this.
         </p>
       )}
+      {typeof material === "string" && Object.hasOwn(materialNotices, material) && (
+        <p role="status" className="mb-4 rounded-lg border border-green p-3 text-green">
+          {materialNotices[material]}
+        </p>
+      )}
       {typeof error === "string" && (
         <p role="alert" className="mb-4 rounded-lg border border-orange p-3 text-orange">
           {error}
@@ -65,6 +80,9 @@ export default async function Page({ params, searchParams }: PageProps<"/staff/s
         preview={false}
         isNew={isNew}
       />
+      {!isNew && (
+        <MaterialsPanel sessionId={id} materials={materials} uploads={uploadsConfigured()} />
+      )}
       {!isNew && (
         <form
           action={deleteSessionAction.bind(null, id)}
