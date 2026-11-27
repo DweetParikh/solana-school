@@ -270,6 +270,9 @@ importers:
       '@next/env':
         specifier: 16.4.6
         version: 16.4.6
+      '@solana/wallet-standard-wallet-adapter-base':
+        specifier: 1.1.7
+        version: 1.1.7(@solana/web3.js@1.99.0(bufferutil@4.2.0)(typescript@5.9.3))(bs58@6.0.0)(typescript@5.9.3)
       '@tailwindcss/turbopack':
         specifier: 4.3.3
         version: 4.3.3

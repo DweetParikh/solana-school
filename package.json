@@ -46,6 +46,7 @@
     "@auth/core": "0.41.3",
     "@electric-sql/pglite": "^0.6.0",
     "@next/env": "16.4.6",
+    "@solana/wallet-standard-wallet-adapter-base": "1.1.7",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.4",
     "@types/react": "^19",
