@@ -40,8 +40,19 @@ const parsed = schema.parse({
   UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
 });
 
+/** A short secret could be guessed and used to forge sessions, so it counts as unset. */
+const MIN_SECRET_LENGTH = 32;
+const secretTooShort =
+  parsed.AUTH_SECRET !== undefined && parsed.AUTH_SECRET.length < MIN_SECRET_LENGTH;
+if (secretTooShort) {
+  console.warn(
+    `AUTH_SECRET is shorter than ${MIN_SECRET_LENGTH} characters, so sign-in is off. See README.md.`,
+  );
+}
+
 export const env = {
   ...parsed,
+  AUTH_SECRET: secretTooShort ? undefined : parsed.AUTH_SECRET,
   NEXT_PUBLIC_SOLANA_CLUSTER: parsed.NEXT_PUBLIC_SOLANA_CLUSTER ?? "devnet",
   NEXT_PUBLIC_SITE_URL: parsed.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   NEXT_PUBLIC_DISCORD_INVITE_URL:

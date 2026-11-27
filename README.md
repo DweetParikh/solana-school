@@ -16,7 +16,7 @@ the design references are in `docs/deisgn/`.
 
 Add these to `.env.local`, then restart `pnpm dev`.
 
-1. `AUTH_SECRET` (required). Generate one with
+1. `AUTH_SECRET` (required, at least 32 characters). Generate one with
    `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
    Wallet sign-in works with only this. Use a different secret in production.
 2. `NEXT_PUBLIC_SITE_URL` must match the address in your browser (default

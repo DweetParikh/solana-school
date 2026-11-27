@@ -12,7 +12,9 @@ export const CONTENT_TAG = "content";
 
 function contentCache() {
   cacheTag(CONTENT_TAG);
-  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
+  // `stale` under 5 minutes would drop this data from Next's reusable app shell, which
+  // raises "URL data" errors in development. The server still refreshes every minute.
+  cacheLife({ stale: 300, revalidate: 60, expire: 3600 });
 }
 
 /** Cohorts, which of them is next/current, and site copy. */

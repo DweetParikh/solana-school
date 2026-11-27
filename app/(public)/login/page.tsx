@@ -22,7 +22,8 @@ async function SignIn({ searchParams }: Pick<PageProps<"/login">, "searchParams"
   if (!env.AUTH_SECRET) {
     return (
       <p role="status" className="mt-8 text-muted">
-        Sign-in isn&apos;t set up on this server yet. (<code>AUTH_SECRET</code> is missing.)
+        Sign-in isn&apos;t set up on this server yet. (<code>AUTH_SECRET</code> is missing or too
+        short.)
       </p>
     );
   }
