@@ -281,6 +281,14 @@ describe("every staff entry point checks the role itself", () => {
     "saveSessionAction",
     "deleteSessionAction",
     "saveAttendanceAction",
+    "saveAssignmentAction",
+    "deleteAssignmentAction",
+    "reviewSubmissionAction",
+    "refreshSubmissionAction",
+    "assignUnmatchedAction",
+    "rematchUnmatchedAction",
+    "dismissUnmatchedAction",
+    "retryEventsAction",
   ];
 
   it("every admin server action checks the role, and only the listed ones admit TAs", () => {
@@ -306,7 +314,7 @@ describe("every staff entry point checks the role itself", () => {
     }
   });
 
-  it("only the overview, applications and sessions are open to TAs", () => {
+  it("only the overview and the class-running pages are open to TAs", () => {
     const open = files
       .filter((file) => readFileSync(path.join(root, file), "utf8").includes('requireStaff("ta")'))
       .map((file) => file.split(path.sep).join("/"))
@@ -314,10 +322,15 @@ describe("every staff entry point checks the role itself", () => {
     expect(open).toEqual([
       "applications/[id]/page.tsx",
       "applications/page.tsx",
+      "assignments/[id]/page.tsx",
+      "assignments/page.tsx",
       "page.tsx",
       "sessions/[id]/attendance/page.tsx",
       "sessions/[id]/page.tsx",
       "sessions/page.tsx",
+      "submissions/[id]/page.tsx",
+      "submissions/page.tsx",
+      "submissions/unmatched/page.tsx",
     ]);
   });
 });

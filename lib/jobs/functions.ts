@@ -1,7 +1,9 @@
 import "server-only";
 import { z } from "zod";
+import { getDb } from "@/lib/db/client";
 import { deliver } from "@/lib/email/dispatch";
-import { EMAIL_QUEUED, inngest } from "./inngest";
+import { processDelivery } from "@/lib/github/webhook";
+import { EMAIL_QUEUED, GITHUB_RECEIVED, inngest } from "./inngest";
 
 /**
  * `email.send` (SPEC §8). An announcement is one of these per recipient, so a failure
@@ -21,4 +23,20 @@ const sendEmail = inngest.createFunction(
   },
 );
 
-export const functions = [sendEmail];
+/** `github.pr` (SPEC §8): applies one stored GitHub event. */
+const githubEvent = inngest.createFunction(
+  { id: "github-pr", triggers: [{ event: GITHUB_RECEIVED }], retries: 4 },
+  async ({ event, step }) => {
+    const { eventId } = z.object({ eventId: z.uuid() }).parse(event.data);
+    const { emailIds, outcome } = await step.run("apply", () => processDelivery(getDb(), eventId));
+    if (emailIds.length > 0) {
+      await step.sendEvent(
+        "send-emails",
+        emailIds.map((outboxId) => ({ name: EMAIL_QUEUED, data: { outboxId } })),
+      );
+    }
+    return outcome;
+  },
+);
+
+export const functions = [sendEmail, githubEvent];

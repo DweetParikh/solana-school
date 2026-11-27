@@ -20,3 +20,4 @@ export const inngest = new Inngest({
 });
 
 export const EMAIL_QUEUED = "email/queued";
+export const GITHUB_RECEIVED = "github/received";

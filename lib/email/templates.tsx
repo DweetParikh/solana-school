@@ -1,10 +1,16 @@
-/** The admissions emails (SPEC §13). Later phases add theirs here. */
+/** The admissions and assignment emails (SPEC §13). Later phases add theirs here. */
 import { Body, Button, Container, Head, Heading, Html, Link, Preview, Text } from "react-email";
 import { z } from "zod";
 import { createLinkToken } from "./tokens";
 
 const waitlistId = z.uuid();
 const applicant = z.object({ name: z.string(), cohortName: z.string() });
+
+const coursework = z.object({
+  name: z.string(),
+  assignmentTitle: z.string(),
+  assignmentId: z.uuid(),
+});
 
 /** What each template needs. Stored with the queued email and checked again before sending. */
 export const emailProps = {
@@ -14,6 +20,8 @@ export const emailProps = {
   "application-accepted": applicant,
   "application-waitlisted": applicant,
   "application-rejected": applicant,
+  "assignment-approved": coursework,
+  "changes-requested": coursework,
 };
 
 export type TemplateName = keyof typeof emailProps;
@@ -175,6 +183,27 @@ const builders: {
       "This isn't a judgement on what you can build. We'd be glad to see you apply to a future class, and our Discord is open to everyone.",
     ],
     action: { label: "Join Discord", url: context.discordUrl },
+  }),
+  "assignment-approved": ({ name, assignmentTitle, assignmentId }, context) => ({
+    subject: `Approved: ${assignmentTitle}`,
+    heading: "Assignment approved",
+    paragraphs: [`Hi ${name}, your work for “${assignmentTitle}” was approved. Nice one.`],
+    action: {
+      label: "See the assignment",
+      url: `${context.siteUrl}/dashboard/assignments/${assignmentId}`,
+    },
+  }),
+  "changes-requested": ({ name, assignmentTitle, assignmentId }, context) => ({
+    subject: `Changes requested: ${assignmentTitle}`,
+    heading: "Changes requested",
+    paragraphs: [
+      `Hi ${name}, a reviewer asked for changes to your work for “${assignmentTitle}”.`,
+      "Read the feedback, then push new commits to the same pull request.",
+    ],
+    action: {
+      label: "Read the feedback",
+      url: `${context.siteUrl}/dashboard/assignments/${assignmentId}`,
+    },
   }),
 };
 

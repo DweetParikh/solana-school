@@ -37,6 +37,7 @@ export const submissionStatus = pgEnum("submission_status", [
   "approved",
   "closed",
 ]);
+export const feedbackKind = pgEnum("feedback_kind", ["approved", "changes_requested", "comment"]);
 
 export const applications = pgTable(
   "applications",
@@ -160,6 +161,8 @@ export const assignments = pgTable(
     repoFullName: text("repo_full_name"),
     templateRepo: text("template_repo"),
     dueAt: timestamptz("due_at"),
+    /** The zone staff set the due time in. */
+    dueTimezone: text("due_timezone").notNull().default("UTC"),
     required: boolean("required").notNull().default(true),
     points: integer("points").notNull().default(0),
     published: boolean("published").notNull().default(false),
@@ -175,7 +178,18 @@ export const submissions = pgTable(
       .notNull()
       .references(() => assignments.id, { onDelete: "cascade" }),
     userId: userRef(),
+    /** Where the pull request is ("owner/name", lowercase). The assignment's may change. */
+    repoFullName: text("repo_full_name").notNull(),
     prNumber: integer("pr_number").notNull(),
+    prAuthor: text("pr_author").notNull(),
+    /** GitHub's last-changed time, so a late delivery can't undo a newer one. */
+    prUpdatedAt: timestamptz("pr_updated_at").notNull(),
+    mergedAt: timestamptz("merged_at"),
+    /** CI results for `headSha`, one per GitHub app that runs checks. */
+    ciSuites: jsonb("ci_suites")
+      .$type<Record<string, "success" | "failure" | "pending">>()
+      .notNull()
+      .default({}),
     prUrl: text("pr_url").notNull(),
     prTitle: text("pr_title").notNull(),
     headSha: text("head_sha").notNull(),
@@ -185,6 +199,7 @@ export const submissions = pgTable(
   },
   (t) => [
     unique("submissions_unique").on(t.assignmentId, t.userId),
+    unique("submissions_pr_unique").on(t.repoFullName, t.prNumber),
     index("submissions_status_idx").on(t.status),
   ],
 ).enableRLS();
@@ -197,14 +212,21 @@ export const submissionFeedback = pgTable(
       .notNull()
       .references(() => submissions.id, { onDelete: "cascade" }),
     authorId: staffRef("author_id"),
+    kind: feedbackKind("kind").notNull().default("comment"),
     body: text("body").notNull(),
     githubReviewId: text("github_review_id").unique(),
   },
   (t) => [index("submission_feedback_submission_idx").on(t.submissionId)],
 ).enableRLS();
 
-export const unmatchedPrs = pgTable("unmatched_prs", {
-  ...base(),
-  payloadSummary: jsonb("payload_summary").$type<Record<string, unknown>>().notNull(),
-  resolved: boolean("resolved").notNull().default(false),
-}).enableRLS();
+export const unmatchedPrs = pgTable(
+  "unmatched_prs",
+  {
+    ...base(),
+    repoFullName: text("repo_full_name").notNull(),
+    prNumber: integer("pr_number").notNull(),
+    payloadSummary: jsonb("payload_summary").$type<Record<string, unknown>>().notNull(),
+    resolved: boolean("resolved").notNull().default(false),
+  },
+  (t) => [unique("unmatched_prs_pr_unique").on(t.repoFullName, t.prNumber)],
+).enableRLS();

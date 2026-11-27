@@ -324,6 +324,8 @@ describe("sending email", () => {
       waitlistId: "4b3f2a10-0000-4000-8000-000000000000",
       name: "Ada",
       cohortName: "Winter Class",
+      assignmentId: "4b3f2a10-0000-4000-8000-000000000001",
+      assignmentTitle: "Week 1",
     };
     for (const template of Object.keys(emailProps)) {
       const built = buildEmail(template, sample, { ...context, queuedAt: now });

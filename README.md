@@ -5,15 +5,16 @@ the design references are in `docs/deisgn/`.
 
 ## Status (SPEC §14)
 
-| Phase                                     | State                                                                                                                                                                         |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1–3. Scaffold, brand components, database | Done.                                                                                                                                                                         |
-| 4. Public pages                           | Done: home, class pages, syllabus, updates, reviews, people, FAQ and waitlist signup.                                                                                         |
-| 5. Sign-in                                | Built: GitHub, X, Google, Solana wallet, account linking and route protection. The OAuth providers need keys and haven't been tried against the real services.                |
-| 6. Staff area                             | Built: hidden sign-in with authenticator, content editors, drafts, uploads, waitlist export, staff roles and audit log. Not yet tried in a browser with a real staff account. |
-| 7. Admissions                             | Built: apply form, review queue, decisions, emails, double opt-in waitlist and announcements. Tested automatically; real Resend and Inngest accounts haven't been tried.      |
-| 8. Schedule and attendance                | Built: sessions, local times, gated Join Meet, check-in, TA marks and calendar feeds. Tested automatically.                                                                   |
-| 9–14                                      | Not started.                                                                                                                                                                  |
+| Phase                                     | State                                                                                                                                                                             |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1–3. Scaffold, brand components, database | Done.                                                                                                                                                                             |
+| 4. Public pages                           | Done: home, class pages, syllabus, updates, reviews, people, FAQ and waitlist signup.                                                                                             |
+| 5. Sign-in                                | Built: GitHub, X, Google, Solana wallet, account linking and route protection. The OAuth providers need keys and haven't been tried against the real services.                    |
+| 6. Staff area                             | Built: hidden sign-in with authenticator, content editors, drafts, uploads, waitlist export, staff roles and audit log. Not yet tried in a browser with a real staff account.     |
+| 7. Admissions                             | Built: apply form, review queue, decisions, emails, double opt-in waitlist and announcements. Tested automatically; real Resend and Inngest accounts haven't been tried.          |
+| 8. Schedule and attendance                | Built: sessions, local times, gated Join Meet, check-in, TA marks and calendar feeds. Tested automatically.                                                                       |
+| 9. Assignments                            | Built: assignment pages, GitHub webhooks, matching, review queue, approve and request changes, feedback and points. Tested against a fake GitHub; not yet with a real GitHub App. |
+| 10–14                                     | Not started.                                                                                                                                                                      |
 
 ## Sign-in
 
@@ -86,7 +87,7 @@ Without these, image fields still accept a public Supabase Storage address.
 - Someone whose access was removed during a live session gets the not-found page with status
   200, not 404, because the early check doesn't query the database. They get no content.
 - Staff & roles, content, the waitlist and emails are mentor-only. TAs see the overview,
-  applications, sessions and attendance; phase 9 adds assignments.
+  applications, sessions, attendance, assignments and pull requests.
 - Changes, uploads, exports and staff sign-ins are recorded in the audit log.
 
 ## Admissions and email
@@ -159,11 +160,91 @@ so it's a secret: **Reset link** cancels it. Once someone has copied a Meet link
 the private feed, removing them from the class can't take back what they already have.
 Use Google Meet's own admission controls for the room itself.
 
+## Assignments and the GitHub App
+
+Run `pnpm db:migrate` once to add what this needs.
+
+Sign-in with GitHub uses an **OAuth App**. Reviewing pull requests needs a second thing, a
+**GitHub App**.
+
+### Create the GitHub App
+
+On GitHub: **Settings → Developer settings → GitHub Apps → New GitHub App** (on your account
+for testing, or in the school's organisation).
+
+| Field                | Value                                                                                                      |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Name                 | Anything not taken, e.g. "Solana School Reviews (dev)"                                                     |
+| Homepage URL         | `http://localhost:3000`                                                                                    |
+| Callback URL         | Leave blank                                                                                                |
+| Webhook URL          | Your site's `/api/webhooks/github`. On your computer, a relay address (below)                              |
+| Webhook secret       | At least 20 random characters                                                                              |
+| Permissions          | Pull requests: read and write. Contents: read (read and write only to merge). Checks: read. Metadata: read |
+| Subscribe to events  | Pull request, Pull request review, Check suite                                                             |
+| Where can it be used | Only on this account                                                                                       |
+
+After creating it:
+
+1. Note the **App ID**.
+2. **Generate a private key**. A `.pem` file downloads. Keep it out of the project folder. In
+   PowerShell, this copies it as the single line the app expects:
+   ```powershell
+   [Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\path\to\key.pem")) | Set-Clipboard
+   ```
+3. **Install App** on the account that owns the assignment repository, choosing that
+   repository. The number at the end of the installation page's address is the
+   **installation ID**.
+4. Put these in `.env.local` and restart the site:
+   ```
+   GITHUB_APP_ID=
+   GITHUB_APP_PRIVATE_KEY=
+   GITHUB_APP_WEBHOOK_SECRET=
+   GITHUB_APP_INSTALLATION_ID=
+   ```
+
+### Webhooks on your computer
+
+GitHub can't reach `localhost`. GitHub's documentation suggests the relay
+[smee.io](https://smee.io) for development: open it, choose **Start a new channel**, use the
+channel's address as the App's **Webhook URL**, and leave this running next to `pnpm dev`:
+
+```sh
+pnpm dlx smee-client --url https://smee.io/your-channel --target http://localhost:3000/api/webhooks/github
+```
+
+Everything GitHub sends passes through that third-party service, and anyone who knows the
+channel address can watch it. Use it with a throwaway test repository only. The signature
+check still applies, so the relay can't forge events. In production, point the webhook at your
+site directly.
+
+### How it works
+
+- **Staff → Assignments** (TAs and mentors): class, title, short name, brief, repository,
+  optional starter template, due date, points, required and published. A saved assignment
+  shows whether the App can reach its repository.
+- **Matching:** the pull request's author is matched by the GitHub account they connected on
+  the site, and they must be a student in the class. If several assignments share a repository,
+  a label `assignment:<short-name>` decides, then a branch with that name, then a title starting
+  `[short-name]`. With one assignment, no hint is needed. What can't be placed goes to
+  **Unmatched**.
+- **Review:** Approve posts an approving review and the `approved` label, and merges only if
+  you tick the box. Request changes posts your comment. The comment is public wherever the
+  repository is. If new commits arrived since you opened the page, you're asked to look again.
+- **Reviews made on GitHub** count only if the reviewer is staff on the site and has connected
+  that GitHub account. Anyone can review a public pull request, so all others are ignored.
+- **Statuses:** new commits or a re-request send "changes requested" back into review. Merged
+  but unapproved work stays in the queue. An approval stays tied to the approved commit.
+- **Points** are awarded once per assignment.
+- **Emails** go out for "approved" and "changes requested".
+
 ## Known limits
 
 - `pnpm build` needs `DATABASE_URL`, because pages are prerendered from the database.
 - Session materials (slides, code, links) arrive with the student archive in phase 10.
-- Attendance doesn't award leaderboard points yet.
+- Attendance doesn't award leaderboard points yet. Approved assignments do.
+- An approval can't be undone from the site.
+- Without Inngest, a failed GitHub event isn't retried automatically: use **Retry unprocessed
+  events** on the Pull requests page.
 - Accepting an applicant doesn't change their Discord role yet. Role sync arrives in phase 12.
 - Without Upstash credentials, rate limits are kept per server instance. Set them in production.
 - An unknown class, update or profile shows "not found" with `noindex`, but status 200,
@@ -215,6 +296,12 @@ Every table must call `.enableRLS()`; a test checks this.
 - **`email_outbox`** is an extra table, so an email is never queued twice and can be retried.
 - **Announcements** are one background job per recipient, not a single batch job, so a failure
   retries only that address.
+- **Assignment extras:** columns beyond §7 record each pull request's repository, author and CI
+  results, and what happened to each webhook. Only pull requests on assignment repositories
+  reach the unmatched queue.
+- **Create my repo** opens GitHub's own "Use this template" page, so the App needs no
+  permission to create repositories.
+- **Own work:** a TA can't approve their own submission. A mentor can.
 - **Spring and summer** use a sparkle sticker, since there is no art for them yet.
 - **Next.js 16** uses Cache Components and renames middleware to `proxy.ts`. Read
   `node_modules/next/dist/docs/` before adding data fetching or the §4.4 route protection.

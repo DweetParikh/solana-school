@@ -14,9 +14,10 @@ function sections(role: Viewer["staffRole"]): DocsSection[] {
     items: [
       { label: "Sessions & attendance", href: staffHref("/sessions") },
       { label: "Applications", href: staffHref("/applications") },
+      { label: "Assignments", href: staffHref("/assignments") },
+      { label: "Pull requests", href: staffHref("/submissions") },
     ],
   };
-  // The rest of the TAs' class-running sections arrive in phase 9.
   if (role !== "mentor") return [overview, classroom];
   return [
     overview,

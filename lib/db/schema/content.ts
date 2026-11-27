@@ -321,5 +321,7 @@ export const webhookEvents = pgTable("webhook_events", {
   eventType: text("event_type").notNull(),
   payload: jsonb("payload").$type<unknown>().notNull(),
   processedAt: timestamptz("processed_at"),
+  /** What processing did, in words staff can read. */
+  outcome: text("outcome"),
   error: text("error"),
 }).enableRLS();

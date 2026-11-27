@@ -18,6 +18,8 @@
   },
   "dependencies": {
     "@noble/curves": "^2.4.0",
+    "@octokit/app": "^16.1.4",
+    "@octokit/webhooks": "^14.2.0",
     "@react-email/render": "^2.3.1",
     "@solana/wallet-adapter-base": "^0.9.28",
     "@solana/wallet-adapter-react": "^0.15.40",

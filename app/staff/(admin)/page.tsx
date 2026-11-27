@@ -35,7 +35,7 @@ export default async function Page() {
       value: applications,
       href: staffHref("/applications"),
     },
-    { label: "PRs waiting for review", value: submissions },
+    { label: "PRs waiting for review", value: submissions, href: staffHref("/submissions") },
     {
       label: "Reviews to moderate",
       value: reviews,

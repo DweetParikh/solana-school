@@ -32,6 +32,10 @@ const schema = z.object({
   INNGEST_EVENT_KEY: optional(z.string()),
   INNGEST_SIGNING_KEY: optional(z.string()),
   INNGEST_DEV: optional(z.string()),
+  GITHUB_APP_ID: optional(z.string()),
+  GITHUB_APP_PRIVATE_KEY: optional(z.string()),
+  GITHUB_APP_WEBHOOK_SECRET: optional(z.string()),
+  GITHUB_APP_INSTALLATION_ID: optional(z.string()),
 });
 
 const parsed = schema.parse({
@@ -57,6 +61,10 @@ const parsed = schema.parse({
   INNGEST_EVENT_KEY: process.env.INNGEST_EVENT_KEY,
   INNGEST_SIGNING_KEY: process.env.INNGEST_SIGNING_KEY,
   INNGEST_DEV: process.env.INNGEST_DEV,
+  GITHUB_APP_ID: process.env.GITHUB_APP_ID,
+  GITHUB_APP_PRIVATE_KEY: process.env.GITHUB_APP_PRIVATE_KEY,
+  GITHUB_APP_WEBHOOK_SECRET: process.env.GITHUB_APP_WEBHOOK_SECRET,
+  GITHUB_APP_INSTALLATION_ID: process.env.GITHUB_APP_INSTALLATION_ID,
 });
 
 /** A short secret could be guessed and used to forge sessions, so it counts as unset. */

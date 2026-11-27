@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ApplicationCard } from "@/components/apply/application-card";
+import { AssignmentCards } from "@/components/assignments/assignment-cards";
 import { EmptyState } from "@/components/brand/empty-state";
 import { NextSession } from "@/components/schedule/next-session";
 import { ScheduleNotice } from "@/components/schedule/notice";
 import { PageLoading } from "@/components/site/page-loading";
 import { canEdit, listMyApplications } from "@/lib/admissions/applications";
 import { requireViewer } from "@/lib/auth/require-role";
+import { listAssignmentsFor } from "@/lib/coursework/assignments";
 import { getDb } from "@/lib/db/client";
 import { env } from "@/lib/env";
 
@@ -18,10 +20,14 @@ const notices: Record<string, string> = {
   updated: "Your application is updated.",
 };
 
-/** Next session, application status and account prompts; the full dashboard is phase 10. */
+/** Next session, assignments, applications and prompts; the full dashboard is phase 10. */
 async function Dashboard({ searchParams }: Pick<PageProps<"/dashboard">, "searchParams">) {
   const viewer = await requireViewer("/dashboard");
-  const applications = await listMyApplications(getDb(), viewer.id);
+  const [applications, assignments] = await Promise.all([
+    listMyApplications(getDb(), viewer.id),
+    listAssignmentsFor(getDb(), viewer.id),
+  ]);
+  const todo = assignments.filter((a) => a.submissionStatus !== "approved");
   const { done, notice: scheduleNotice } = await searchParams;
   const notice = typeof done === "string" ? notices[done] : undefined;
   const now = new Date();
@@ -43,6 +49,21 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/dashboard">, "search
         <ScheduleNotice code={scheduleNotice} />
       </div>
       <NextSession userId={viewer.id} />
+      {assignments.length > 0 && (
+        <section className="mt-8">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="text-2xl font-bold">Assignments</h2>
+            <Link href="/dashboard/assignments" className="text-sm underline hover:text-green">
+              See all · {assignments.length - todo.length} of {assignments.length} approved
+            </Link>
+          </div>
+          {todo.length > 0 ? (
+            <AssignmentCards assignments={todo.slice(0, 4)} now={now} />
+          ) : (
+            <p className="text-muted">Everything published so far is approved.</p>
+          )}
+        </section>
+      )}
       {applications.length > 0 && (
         <ul className="mt-8 space-y-4">
           {applications.map(({ id, status, cohort }) => (
@@ -70,7 +91,7 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/dashboard">, "search
       </ul>
       <div className="mt-8">
         <EmptyState title="More coming soon">
-          Your assignments and progress will appear here.
+          Your attendance and certificate progress will appear here.
         </EmptyState>
       </div>
     </>
