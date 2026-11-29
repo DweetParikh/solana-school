@@ -1,4 +1,5 @@
 /** SPEC §14 phase 7: the applicant journey, the waitlist and the emails. */
+import { render } from "@react-email/render";
 import { PGlite } from "@electric-sql/pglite";
 import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pglite";
@@ -317,6 +318,25 @@ describe("sending email", () => {
     expect(none.kind).toBe("none");
     await expect(none.send({} as OutgoingEmail)).rejects.toThrow("Email isn't set up");
     expect(chooseSender({ apiKey: "re_x", from: "a@b.co", production: true }).kind).toBe("resend");
+  });
+
+  it("puts the white Foundation logo on every template's dark background", async () => {
+    const sample = {
+      waitlistId: "4b3f2a10-0000-4000-8000-000000000000",
+      name: "Ada",
+      cohortName: "Winter Class",
+      assignmentId: "4b3f2a10-0000-4000-8000-000000000001",
+      assignmentTitle: "Week 1",
+    };
+    for (const template of Object.keys(emailProps)) {
+      const { react } = buildEmail(template, sample, { ...context, queuedAt: now });
+      const html = await render(react);
+      expect(html, template).toContain(
+        `src="${context.siteUrl}/brand/solana-foundation-logo-white.png"`,
+      );
+      expect(html, template).toContain('alt="Solana Foundation"');
+      expect(html, template).toContain("background-color:#0e0e10");
+    }
   });
 
   it("can build every template, and refuses unknown or incomplete ones", () => {

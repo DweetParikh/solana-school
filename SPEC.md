@@ -105,9 +105,21 @@ Buttons: **Continue with GitHub**, **Continue with X**, **Continue with Google**
 ## 5. Site Map & Pages
 
 ### 5.1 Global layout
-- **Header nav** (from the mockups): logo "SOLANA SCHOOL" with a seasonal icon at left. Tabs: **one tab per featured cohort** (e.g. `WINTER CLASS`, `FALL CLASS`, managed by admins), then `REVIEWS`, `PEOPLE`. A green **"Join Discord"** pill button on the right. When signed in, the user's avatar menu (Dashboard, Accounts, Sign out).
-- **Footer**: social icons for **X, LinkedIn, Discord, Instagram** (Simple Icons / `react-icons`), with URLs edited by admins (`social_links`). Also links to Syllabus, Schedule, Updates, FAQ and Apply. **No staff link.**
-- Dark theme only. A dot-grid background across the whole site.
+**Header** (sticky; `--bg` at 85% with backdrop blur; bottom border `--border`):
+- A **2px `--sol-gradient` line** at the very top of the page.
+- Left: the **Solana Foundation logo (white)**, 28px high on desktop and 24px on mobile, linked to `/`, `alt="Solana Foundation"`. After it, a 1px `white/20` divider (20px tall) and a mono label in Solana Green (`site_settings.header_sublabel`, default `SCHOOL`; empty hides it; edited under *Homepage & copy*). Labels longer than 8 characters are hidden below 640px, and any label below 360px, so the menu button always fits.
+- Tabs: **one per featured cohort** (e.g. `WINTER CLASS`, `FALL CLASS`, managed by admins), then `REVIEWS`, `PEOPLE`. Mono uppercase; the active one is a green pill with dark text.
+- Right: a green **"Join Discord"** pill with a `4px 4px 0 #000` shadow, then the avatar menu when signed in (green ring; Dashboard, Accounts, Sign out).
+- Below 1280px the tabs and buttons move into a menu.
+
+**Footer** (`--bg-sunken`, top border `--border`):
+- The "Come curious. Leave shipping." call to action (admin-edited), then three areas:
+  - Left: the white Foundation logo and a one-line tagline (admin-edited, default "Hands-on Solana developer classes by Solana Foundation.").
+  - Middle: **Classes** (current and upcoming cohorts) · **Learn** (Syllabus, Schedule, Updates, FAQ) · **Community** (Reviews, People, Apply).
+  - Right: social icons, by default in the order **X, YouTube, LinkedIn, Discord, Instagram**. Admins edit, reorder and hide them (`social_links`); equal order numbers follow that default order. Simple Icons (`react-icons/si`), except LinkedIn, which Simple Icons no longer includes (Font Awesome). 20px, muted, green on hover, 40px round targets, `aria-label` such as "Solana School on YouTube", new tab with `rel="noopener noreferrer"`.
+- Bottom row: `© {year} Solana Foundation · Solana School`, then Privacy and Terms (placeholder pages until written) and Sign in. **No staff link.**
+
+**Everywhere:** dark theme only, with a faint dot grid. Text mentions of "Solana School" in copy, titles and tags stay; only the old wordmark was replaced by the logo.
 
 ### 5.2 Public pages
 
@@ -294,7 +306,7 @@ Everything visible on public pages comes from the database and can be edited in 
 - `posts` (updates): slug, title, excerpt, body md, cover_image, status enum(`draft`,`scheduled`,`published`), publish_at, author_id, post_to_discord bool
 - `faqs`: question, answer md, order, published
 - `team_members`: cohort_id null (null = evergreen), user_id null, name, role_line ("MAIN HOST · HEAD OF DEVREL"), group enum(`host`,`ta`,`mentor`,`guest`), bio, photo_url, ring_color, order, links jsonb, published
-- `social_links`: platform enum(`x`,`linkedin`,`discord`,`instagram`), url, order, visible
+- `social_links`: platform enum(`x`,`youtube`,`linkedin`,`discord`,`instagram`), url, order, visible
 - `site_settings`: key/value jsonb (homepage blocks, current/next cohort pointers, default theme)
 
 **Community**
@@ -401,62 +413,89 @@ Provide `.env.example` with all of these. Never prefix a secret with `NEXT_PUBLI
 
 ## 11. Design System & UI
 
-Reference screenshots (put them in `docs/design/`): Winter Class home hero, Fall 2026 showcase, Reviews wall (two views), Team cards (orientation deck), the orientation deck PDF, solana.com Community page, Solana Developers "Start here" docs page. **Match the mockups closely.**
+The site uses the **Solana Foundation brand** while keeping the poster look. References: the earlier mockups in `docs/deisgn/` (layout and mood), and in `docs/design/` the brand colour sheet, the earlier homepage and before/after screenshots. Layout follows the mockups; colour, type and logo follow this section.
 
 ### 11.1 Feel
-Bold, playful, poster-like: a "learning in public / builders" zine look on a dark background. Big condensed type, sticker art, brush strokes, hard shadows. Logged-in areas use a calmer **docs-style** version of the same system.
+Bold, playful, poster-like: a "learning in public / builders" zine look on a near-black background. Big condensed headlines, sticker art, brush strokes, hard shadows. Logged-in areas use a calmer **docs-style** version of the same system.
 
-### 11.2 Colors (approximate; check against the screenshots)
-| Token | Hex | Use |
-|---|---|---|
-| `bg` | `#1c1c1c` | page background |
-| `bg-raised` | `#242424` | cards |
-| `border-subtle` | `#2e2e2e` | dividers, nav border |
-| `cream` | `#f3efe6` | headlines, primary text |
-| `muted` | `#b9b4aa` | body/secondary text |
-| `green` | `#2ed38c` | brand accent, highlight words, primary buttons, brush strokes |
-| `green-dark` | `#1f8f5f` | brush-stroke shadow/outline |
-| `yellow` | `#f4c430` | tilted tag labels, stat borders, "details coming soon" |
-| `orange` | `#e07a3a` | fall leaves, card borders |
-| `purple` | `#9b6bff` | card borders, avatar rings, docs-style accents |
-| `ice` | `#9cc8ff` | winter snowflake accents |
-| Solana gradient | `#9945FF → #14F195` | used sparingly (hero spheres, special CTAs) |
+### 11.2 Colors
+The official Solana palette. Values live **only** in the `:root` block of `app/globals.css`, exposed to Tailwind as `brand-*` names. **No hex values in pages or components** (a test checks). The exceptions are `app/icon.svg` and `lib/email/colors.ts`, which can't read CSS variables; tests keep them matching.
 
-Background: `bg` with a faint **dot grid** (`radial-gradient` ~1px dots, 24px spacing, ~6% opacity).
+**Primary:** `--sol-green #14F195` (accent, highlight words, primary buttons, brush strokes, active nav), `--sol-green-alt #00D18C` (hover), `--sol-green-light #89F8CA`, `--sol-green-dark #0A794B` (brush outline), `--sol-purple #9945FF` (secondary accent, rings), `--sol-purple-light #C5A5F9`, `--sol-purple-dark #46287B` (active sidebar item).
+
+**Extended** (base / light / dark):
+
+| Name | Base | Light | Dark |
+|---|---|---|---|
+| Salt | `#8FCBC2` | `#C7E5E0` | `#486661` |
+| Tide | `#00DAFF` | `#80ECFF` | `#006D80` |
+| Sky | `#0075FF` | `#80BAFF` | `#003B80` |
+| Dawn | `#B6B0FF` | `#DBD7FF` | `#5B5880` |
+| Charge | `#FF40C0` | `#FF9FDF` | `#802060` |
+| Coral | `#FF623A` | `#FFB09D` | `#80311D` |
+| Beach | `#D0E300` | `#E8F180` | `#687200` |
+| Kelp | `#59FF36` | `#ACFF9B` | `#2D801B` |
+
+**Web secondary:** Pink `#EB54BC`, Light Purple `#B6B0FF`, Blue `#64A8F2`, Aqua `#80ECFF`, Lime `#ACFF9B`, Yellow `#E8F180`, Orange `#FF754A`.
+
+**Neutrals:** `--bg #0E0E10`, `--bg-raised #17171A` (cards), `--bg-sunken #000000` (marquee, footer), `--border #2A2A2F`, `--text #F5F3EE`, `--text-muted #A8A8B3`, `--text-subtle #6E6E7A`.
+
+**Gradients** (use sparingly: logo mark, header line, special CTAs, at most one highlight word per page):
+`--sol-gradient` (110°, purple → green), `--grad-2` (green → aqua → blue), `--grad-3` (tide → blue → purple), `--grad-4` (blue → purple → pink), `--grad-5` (purple → pink → orange).
+
+**Rotations:** card borders and stat numbers: green, purple, Tide, Coral, Light Beach, Charge. Avatar rings: purple, green, Light Beach. Marquee phrases: green, light purple, Light Beach, Coral, Tide. A colour staff chose for a record still applies.
+
+**Seasons** (`cohort.theme.season`, applied with `data-season`): Fall = Coral / Light Coral; Winter = Tide / Light Tide; Spring = Charge / Light Charge (stickers also use Kelp); Summer = Beach / Light Beach (stickers also use Sky). Brand green and purple don't change. The season colours the stickers, the tag label tint and the marquee borders at the top of a class page.
+
+**Contrast (WCAG AA):** text on green or yellow fills is always dark; white on green is about 1.5:1. Small purple text uses `--sol-purple-light`. `--text-subtle` is too faint for small text (3.8:1), so text uses a lifted shade (`--color-dim`).
+
+**Background:** `--bg` with a dot grid: 1px dots, 24px spacing, `--text` at 5%.
 
 ### 11.3 Typography
-- **Display**: *Anton* (or *Bebas Neue*): uppercase, tight leading (~0.9), huge sizes (`clamp(3.5rem, 9vw, 8rem)`). Headline pattern: cream words + **one green highlight word** ("THIS WINTER IS FOR **BUILDERS**", "FALL 2026 DEMO DAY **WINNERS**", "BUILDERS SAY **THINGS**").
-- **Body**: *Archivo* or *Inter*, 16–20px, `muted`.
-- **Mono / labels**: *JetBrains Mono* or *IBM Plex Mono*, uppercase, letter-spacing 0.15–0.25em, 11–13px (nav items, role lines, tag labels, small meta).
-- Load with `next/font`.
+Loaded in `app/fonts/`.
+
+| Variable | Font | Used for |
+|---|---|---|
+| `--font-poster` | Anton (`next/font/google`) | Giant poster headlines, brush headings and the class blob only |
+| `--font-display` | ABC Diatype Bold | Other headings, team names, stat numbers, countdown, marquee |
+| `--font-body` | ABC Diatype Regular / Medium / Bold | Body text, 16–20px |
+| `--font-mono` | ABC Diatype Semi-Mono | Nav, tags, role lines, labels (uppercase, 0.15–0.25em) |
+
+ABC Diatype has no condensed display face, which is why Anton stays. It is licensed from Dinamo: loaded with `next/font/local` **in the supplied OTF format** (the licence text rules out converting), kept out of `public/` and out of git. The build needs the files (see `app/fonts/README.md`). Headline pattern: cream words + **one green highlight word**.
+
+**Logo:** `public/brand/`: white on dark, black on light or neon. Never recolour, stretch, rotate, add effects, or place it on sticker art. Keep clear space at least as tall as the "≡" mark. The supplied PNGs are 223×36 and should be replaced with SVGs. `solana-mark.svg` (traced from them) is for the icons.
 
 ### 11.4 Signature elements
-- **TagLabel**: yellow rectangle, black mono uppercase text, rotated −2° to −3°, hard black shadow. E.g. `SOLANA SCHOOL · FALL CLASS · SHOWCASE`.
-- **BrushHeading**: section title in white/cream Anton on a **green brush-stroke blob** (SVG) with a thin dark-green offset outline. E.g. "THE CLASS IN NUMBERS", "YOUR HOSTS", "TEACHING ASSISTANTS".
-- **Marquee**: full-width strip with top and bottom borders, infinitely scrolling condensed uppercase phrases in rotating colors (purple, green, yellow, orange) separated by ✦ sparkles: "DEBUG TOGETHER ✦ SHIP FOR DEMO DAY ✦ FROM FIRST PDA ✦ TO COLOSSEUM ✦ COME CURIOUS ✦ LEAVE SHIPPING". Phrases editable by admins. Respect `prefers-reduced-motion`.
-- **StatCard**: dark card with a 2px colored border (white, green, yellow, purple in sequence), rounded ~16px, huge Anton number in the border color (7 / 21 / 1.5h / 1) + small label ("Weeks of hands-on building", "Live sessions, Mon/Wed/Fri", "Per session, built live in class", "Demo Day to ship for").
-- **Seasonal stickers**: SVG/PNG stickers with a white outline and drop shadow, scattered and slightly rotated, with a gentle float animation. **Fall** = orange maple leaves. **Winter** = blue/white snowflakes. Plus shared stickers: purple "M"-shaped squiggle, green blob with the class name ("SOLANA SCHOOL WINTER CLASS"), yellow-green "@" ball, a small "Volume" slider widget card, faint mono JSON snippet text (`"name": "cou…"`, `"version": "1"`, `"spec": "0.1"`). The set is chosen by `cohort.theme.season`.
-- **Buttons**: pill-shaped. Primary = green fill + dark text + hard offset shadow (`4px 4px 0 #000`). Secondary = transparent with a 2px cream border. Disabled-state copy like "Applications opening soon".
-- **Nav**: mono uppercase links. The active item is a **green filled pill** with dark text. "Join Discord" is a green pill button with a hard shadow.
+- **TagLabel:** Light Beach fill (the season's light colour at the top of class pages), black mono uppercase, −2°, hard black shadow.
+- **BrushHeading:** Anton in dark text on a green brush blob, with a dark-green offset outline behind it. The blob covers the whole heading.
+- **DisplayHeadline:** cream words and a green highlight word; `highlightStyle="gradient"` for at most one per page.
+- **Marquee:** `--bg-sunken` strip with top and bottom borders, scrolling uppercase phrases (admin-edited) separated by cream ✦. Respects `prefers-reduced-motion`.
+- **StatCard:** `--bg-raised`, 3px border from the card rotation, rounded ~16px, huge number in the border colour.
+- **CountdownTimer:** Light Beach numbers in `--bg-raised` boxes with `--border`; four across on phones.
+- **Seasonal stickers:** white outline and drop shadow, gentle float. **Fall:** Coral maple leaves with dark-coral veins. **Winter:** Light Tide snowflakes with Sky details. **Spring:** blossoms and sprouts. **Summer:** suns and waves. Shared: the "M" squiggle in the Solana gradient, the green class blob (dark text), a Kelp → Light Beach "@" ball with a purple @, the "Volume" card and faint mono JSON text.
+- **Buttons:** pills. Primary = green, dark text, hard shadow, `--sol-green-alt` on hover. Secondary = 2px cream outline. `variant="gradient"` for special CTAs only.
+- **StatusChip:** pending = Light Beach, changes requested = Coral, approved = green, failed = Charge.
 
 ### 11.5 Team card (orientation-deck style)
-Dark `bg-raised` card, 1.5px light border (the first card can use a green border), rounded ~12px, hard shadow, **staggered horizontal offset** (alternate cards indented) with a slight overlap. Left: **round photo (~88px) with a 3px colored ring** (purple / green / gold). Right: **name** in Anton uppercase cream (~28px), **role line** in green mono spaced caps ("MAIN HOST · HEAD OF DEVREL", "TEACHING ASSISTANT"), **one-line bio** in body text. Grouped under BrushHeadings "YOUR HOSTS" and "TEACHING ASSISTANTS". Small header crumb: `≡ SOLANA SCHOOL · FALL 2026 · ORIENTATION`-style mono line.
+Dark `--bg-raised` card, 1.5px light border (the first can be green), rounded ~12px, hard shadow, **staggered** (alternate cards indented). Left: round photo (~88px) with a 3px ring. Right: name in the display font, uppercase (~28px), role line in green mono caps, one-line bio. Grouped under BrushHeadings "YOUR HOSTS" and "TEACHING ASSISTANTS".
 
 ### 11.6 Docs-style layout (dashboard, syllabus, materials, assignments, staff)
-Inspired by the Solana Developers "Start here" page: left sidebar (weeks/modules or admin sections) with an active item on a purple-tinted background. A **numbered quickstart-style progress list** (e.g. the certificate checklist, the week's steps). Main column with an H1 + intro paragraph. **Task cards** in a 2-column grid: icon tile, title, 1–2 line description, meta "First result ~10 min" → shown as "Est. ~45 min" / "Due Fri", and a link "Open assignment →". A purple-bordered callout box for important notices (e.g. "Next session starts in 2h — Join"). Same colors and fonts, but fewer stickers and no marquee.
+Inspired by the Solana Developers "Start here" page: left sidebar with the active item on `--sol-purple-dark` with light purple text; a **numbered progress list**; main column with H1 and intro; **task cards** on `--bg-raised` in a 2-column grid; purple-bordered callouts. Fewer stickers and no marquee.
 
 ### 11.7 solana.com-inspired accents (homepage only)
-- Large **solid neon CTA cards** (green `#14F195`-ish, purple `#9945FF`-ish) with big dark headline text and a **black pill button** ("APPLY NOW", "JOIN DISCORD", "EXPLORE PAST CLASSES"), with a darker angled "shelf" shadow under the card.
-- Optional glossy **gradient spheres** behind one hero/CTA section. Use sparingly so they don't clash with the sticker look.
+- **Neon CTA cards:** green and purple (plus the cream third card), big dark headline, **black pill button**, angled "shelf" underneath.
+- Optional glossy gradient spheres behind one section (not built).
 
 ### 11.8 Review card
-Rounded ~20px, 2px border in a rotating palette color, `bg-raised`, big green **"❝"** mark top-left, quote text in cream body text, footer with an **initials or avatar circle** (colored ring, Anton initials) + name (bold) + cohort line in mono ("Fall 2026", "Summer School alum"). Masonry with CSS columns (3 / 2 / 1 by breakpoint).
+Rounded ~20px, 2px border from the card rotation, `--bg-raised`, big green "❝", quote in cream, then an initials or photo circle (coloured ring), name and cohort line in mono. Masonry with CSS columns (3 / 2 / 1).
 
 ### 11.9 Components to build (`components/brand/`)
-`SiteHeader`, `SiteFooter` (social icons), `TagLabel`, `BrushHeading`, `DisplayHeadline` (with a highlight word prop), `Marquee`, `StatCard`, `SeasonStickers`, `PillButton`, `TeamCard`, `ReviewCard`, `ReviewWall`, `CountdownTimer`, `WaitlistForm`, `SessionCard` (Join + Check in), `ProjectCard`, `AlumniCard`, `NeonCTA`, `DocsSidebar`, `TaskCard`, `ProgressSteps`, `StatusChip`, `EmptyState`.
+`SiteHeader`, `SiteFooter`, `FoundationLogo`, `TagLabel`, `BrushHeading`, `DisplayHeadline`, `Marquee`, `StatCard`, `SeasonStickers`, `PillButton`, `TeamCard`, `ReviewCard`, `ReviewWall`, `CountdownTimer`, `WaitlistForm`, `SessionCard` (Join + Check in), `ProjectCard`, `AlumniCard`, `NeonCTA`, `DocsSidebar`, `TaskCard`, `ProgressSteps`, `StatusChip`, `EmptyState`. The development-only `/_styleguide` page shows the palette, gradients, fonts and components.
+
+**Icons, emails and share images:** `app/icon.svg` and `app/apple-icon.png` (180px) come from the gradient mark. Emails show the Foundation logo (white on their dark background) and the "School" label; the logo loads from `NEXT_PUBLIC_SITE_URL`. Share images (§6.14) and any certificate art must use the white logo (loaded as a data URL) with the mono "SCHOOL" label.
 
 ### 11.10 Responsive & accessibility
-Mobile first. The nav collapses into a sheet menu. Stickers shrink or hide on small screens. Staggered cards stack. WCAG AA contrast (check green/yellow text on dark), visible focus rings, `alt` text for photos, reduced-motion support, keyboard-navigable admin.
+Mobile first. The nav collapses into a sheet menu. Stickers shrink or hide on small screens. Staggered cards stack. WCAG AA contrast, visible focus rings, `alt` text, reduced-motion support, keyboard-navigable admin. Lighthouse accessibility of at least 95 on Home, Class, Reviews and People, with no layout shift from fonts.
 
 ---
 
@@ -480,7 +519,7 @@ Mobile first. The nav collapses into a sheet menu. Stickers shrink or hide on sm
   - Use placeholder avatars; admins upload real photos.
 - **FAQ**: house rules (§1) + placeholders.
 - **Marquee phrases**: DEBUG TOGETHER, SHIP FOR DEMO DAY, FROM FIRST PDA, TO COLOSSEUM, COME CURIOUS, LEAVE SHIPPING.
-- **Social links**: X, LinkedIn, Discord, Instagram (placeholder URLs; Discord from `NEXT_PUBLIC_DISCORD_INVITE_URL`).
+- **Social links**: X, YouTube, LinkedIn, Discord, Instagram (placeholder URLs; Discord from `NEXT_PUBLIC_DISCORD_INVITE_URL`).
 - **Sample reviews** marked as samples (`status=pending`) so the live wall starts empty until real ones are approved.
 - **Badges**: First PDA, Shipped to Devnet, Perfect Attendance, Helpful Builder, Demo Day Winner.
 - `scripts/create-core-collection.ts`: creates the per-cohort Core collections on devnet and prints the addresses.

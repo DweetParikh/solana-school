@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { emailColours } from "../lib/email/colors";
 import { AVATAR_RINGS, CARD_COLORS, MARQUEE_COLORS } from "../lib/palette";
 import { contrast, mix, parseTokens } from "../lib/tokens";
 
@@ -66,6 +67,46 @@ describe("colours come from tokens", () => {
     expect(CARD_COLORS).toEqual(["green", "purple", "tide", "orange", "yellow", "charge"]);
     expect(AVATAR_RINGS).toEqual(["purple", "green", "yellow"]);
     expect(MARQUEE_COLORS).toEqual(["green", "purple-light", "yellow", "orange", "tide"]);
+  });
+});
+
+describe("icons and emails", () => {
+  it("emails use the same values as the site's tokens", () => {
+    expect(emailColours).toEqual({
+      background: colour("--bg"),
+      border: colour("--border"),
+      text: colour("--text"),
+      muted: colour("--text-muted"),
+      green: colour("--sol-green"),
+    });
+  });
+
+  it("the tab icon is the gradient mark, not the old leaf", () => {
+    const icon = readFileSync("app/icon.svg", "utf8").toLowerCase();
+    for (const name of ["--sol-purple", "--sol-green", "--bg"]) {
+      expect(icon).toContain(colour(name));
+    }
+    const mark = readFileSync("public/brand/solana-mark.svg", "utf8");
+    const shape = /\sd="([^"]+)"/.exec(mark)![1]!;
+    expect(icon).toContain(shape.toLowerCase());
+  });
+
+  it("the Apple icon is a 180px PNG", () => {
+    const png = readFileSync("app/apple-icon.png");
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
+  });
+
+  it("no old colour is left anywhere in the app's code", () => {
+    const offenders = ["app", "components", "lib", "public"].flatMap((folder) =>
+      readdirSync(folder, { recursive: true, encoding: "utf8" })
+        .filter((file) => /\.(tsx?|css|svg)$/.test(file))
+        .filter((file) =>
+          /2ed38c|2fd38f|f4c430|f3c32c|e07a3a|d9763a|9b6bff|9cc8ff/i.test(
+            readFileSync(path.join(folder, file), "utf8"),
+          ),
+        ),
+    );
+    expect(offenders).toEqual([]);
   });
 });
 

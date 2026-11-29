@@ -329,10 +329,9 @@ Every table must call `.enableRLS()`; a test checks this.
 
 ## Decisions that differ from, or add to, the spec
 
-- **Colours** come from the mockup HTML. `dim` is lighter than the mockup's so small text passes
-  WCAG AA.
-- **Logo** uses the mockups' leaf mark all year. §5.1 mentions a seasonal icon, but the winter
-  mockup shows the leaf.
+- **Branding** follows the Solana Foundation palette, logo and ABC Diatype (SPEC §5.1 and §11).
+  Anton stays for the giant headlines. A slightly lighter grey than the brand's subtle grey is
+  used for small text, so it passes WCAG AA.
 - **`alumni_cohorts`** is an extra table. Alumni from before the site existed have no user account,
   so `cohort_members` cannot record their cohort (§6.9).
 - **Staff second step** is an authenticator app. Passkeys (the spec's other option) aren't built,

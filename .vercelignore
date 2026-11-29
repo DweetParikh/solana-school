@@ -1,0 +1,15 @@
+# What `vercel` must not upload from this computer.
+# app/fonts is deliberately NOT listed: the build needs the font files, which git ignores.
+
+# Secrets
+.env*
+*.pem
+
+# Not needed to build, and the screenshots can show personal details
+docs/
+solana-school-ui-update/
+
+# Generated
+.next/
+coverage/
+*.tsbuildinfo

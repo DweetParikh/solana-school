@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#1b1b1b"/><path d="M50 12 59 30 72 22 69 44 88 38 80 54 94 60 76 70 80 80 60 76 57 92H43L40 76 20 80 24 70 6 60 20 54 12 38 31 44 28 22 41 30Z" fill="#2fd38f"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Browser-tab icon: the mark from public/brand/solana-mark.svg on the brand's near-black. -->
+  <defs>
+    <linearGradient id="solana" x1="40" y1="270" x2="280" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9945ff" />
+      <stop offset="1" stop-color="#14f195" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="88" fill="#0e0e10" />
+  <path
+    transform="translate(56 70.8) scale(0.923)"
+    fill="url(#solana)"
+    stroke="url(#solana)"
+    stroke-width="3"
+    stroke-linejoin="round"
+    d="M55 1.5H309L255 70.5H2zM2 106.5H255L309 173.5H55zM55 209.5H309L255 278.5H2z"
+  />
+</svg>

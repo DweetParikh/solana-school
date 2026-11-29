@@ -74,7 +74,7 @@ export function SiteFooter({
 }) {
   return (
     <footer className="relative mt-28 overflow-hidden border-t border-border-subtle bg-bg-deep">
-      <CodeSnippet className="absolute top-10 left-[3%] hidden text-line lg:block">
+      <CodeSnippet className="absolute top-10 left-[3%] hidden text-dim lg:block">
         {'"writable": {\n"data": { "seed" }'}
       </CodeSnippet>
       <div className="wrap pt-20 text-center">

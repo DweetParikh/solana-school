@@ -1,6 +1,18 @@
 /** The admissions and assignment emails (SPEC §13). Later phases add theirs here. */
-import { Body, Button, Container, Head, Heading, Html, Link, Preview, Text } from "react-email";
+import {
+  Body,
+  Button,
+  Container,
+  Head,
+  Heading,
+  Html,
+  Img,
+  Link,
+  Preview,
+  Text,
+} from "react-email";
 import { z } from "zod";
+import { emailColours } from "./colors";
 import { createLinkToken } from "./tokens";
 
 const waitlistId = z.uuid();
@@ -38,30 +50,36 @@ export type EmailContext = {
 
 export const CONFIRM_LINK_DAYS = 7;
 
+const { background, border, text: cream, muted, green } = emailColours;
+
 const styles = {
-  body: { backgroundColor: "#1c1c1c", color: "#f3efe6", fontFamily: "Arial, sans-serif" },
-  container: { maxWidth: "560px", padding: "32px 24px" },
-  tag: {
-    backgroundColor: "#f4c430",
-    color: "#141414",
-    display: "inline-block",
+  body: { backgroundColor: background, color: cream, fontFamily: "Arial, sans-serif" },
+  // Also painted here: some email apps drop the body's background, and the text is light.
+  container: { backgroundColor: background, maxWidth: "560px", padding: "32px 28px" },
+  // The white logo, with room around it as tall as its "≡" mark. Its text shows if
+  // the email app blocks images.
+  logo: { color: cream, display: "block", fontSize: "16px", fontWeight: "bold" },
+  label: {
+    color: green,
     fontFamily: "monospace",
     fontSize: "12px",
-    letterSpacing: "0.15em",
-    padding: "6px 10px",
+    letterSpacing: "0.2em",
+    margin: "28px 0 24px",
     textTransform: "uppercase" as const,
+    borderTop: `1px solid ${border}`,
+    paddingTop: "16px",
   },
-  heading: { color: "#f3efe6", fontSize: "28px", lineHeight: "1.15" },
-  text: { color: "#d8d3c8", fontSize: "16px", lineHeight: "1.6" },
+  heading: { color: cream, fontSize: "28px", lineHeight: "1.15" },
+  text: { color: cream, fontSize: "16px", lineHeight: "1.6" },
   button: {
-    backgroundColor: "#2ed38c",
+    backgroundColor: green,
     borderRadius: "999px",
-    color: "#141414",
+    color: background,
     fontWeight: "bold",
     padding: "13px 24px",
   },
-  link: { color: "#2ed38c" },
-  small: { color: "#b9b4aa", fontSize: "13px", lineHeight: "1.5", marginTop: "32px" },
+  link: { color: green },
+  small: { color: muted, fontSize: "13px", lineHeight: "1.5", marginTop: "32px" },
 };
 
 type Content = {
@@ -74,14 +92,21 @@ type Content = {
   unsubscribeUrl?: string;
 };
 
-function Layout({ content }: { content: Content }) {
+function Layout({ content, siteUrl }: { content: Content; siteUrl: string }) {
   return (
     <Html lang="en">
       <Head />
       <Preview>{content.paragraphs[0] ?? content.heading}</Preview>
       <Body style={styles.body}>
         <Container style={styles.container}>
-          <Text style={styles.tag}>Solana School</Text>
+          <Img
+            src={`${siteUrl}/brand/solana-foundation-logo-white.png`}
+            alt="Solana Foundation"
+            width="174"
+            height="28"
+            style={styles.logo}
+          />
+          <Text style={styles.label}>School</Text>
           <Heading as="h1" style={styles.heading}>
             {content.heading}
           </Heading>
@@ -215,7 +240,7 @@ export function buildEmail(template: string, props: unknown, context: EmailConte
   const content = build(emailProps[name].parse(props), context);
   return {
     subject: content.subject,
-    react: <Layout content={content} />,
+    react: <Layout content={content} siteUrl={context.siteUrl} />,
     headers: content.unsubscribeUrl
       ? { "List-Unsubscribe": `<${content.unsubscribeUrl}>` }
       : undefined,
