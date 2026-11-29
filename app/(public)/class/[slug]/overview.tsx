@@ -23,8 +23,10 @@ export async function Overview({ cohort, copy }: { cohort: SiteCohort; copy: Sit
 
   return (
     <>
-      <CohortHero cohort={cohort} />
-      <Marquee phrases={cohort.marqueePhrases} />
+      <div data-season={cohort.theme.season}>
+        <CohortHero cohort={cohort} />
+        <Marquee phrases={cohort.marqueePhrases} />
+      </div>
 
       {cohort.stats.length > 0 && (
         <Section title="Overview" intro={schedule || undefined}>

@@ -4,7 +4,7 @@
  */
 import { and, asc, desc, eq, inArray, isNull, lte, ne, or } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
-import { parseSiteCopy } from "../../site-copy";
+import { headerSublabel, parseSiteCopy } from "../../site-copy";
 import * as s from "../schema";
 
 export type Db = PgDatabase<PgQueryResultHKT, typeof s>;
@@ -28,18 +28,25 @@ export async function getSettings(db: Db) {
   const rows = await db
     .select({ key: s.siteSettings.key, value: s.siteSettings.value })
     .from(s.siteSettings)
-    .where(inArray(s.siteSettings.key, ["cohort_pointers", "site_copy"]));
+    .where(inArray(s.siteSettings.key, ["cohort_pointers", "site_copy", "header_sublabel"]));
   const byKey = new Map(rows.map((row) => [row.key, row.value]));
   const pointers = (byKey.get("cohort_pointers") ?? {}) as { next?: string; current?: string };
-  return { pointers, copy: parseSiteCopy(byKey.get("site_copy")) };
+  return {
+    pointers,
+    copy: parseSiteCopy(byKey.get("site_copy")),
+    sublabel: headerSublabel(byKey.get("header_sublabel")),
+  };
 }
 
 export function listSocialLinks(db: Db) {
-  return db
-    .select({ platform: s.socialLinks.platform, url: s.socialLinks.url })
-    .from(s.socialLinks)
-    .where(eq(s.socialLinks.visible, true))
-    .orderBy(asc(s.socialLinks.order));
+  return (
+    db
+      .select({ platform: s.socialLinks.platform, url: s.socialLinks.url })
+      .from(s.socialLinks)
+      .where(eq(s.socialLinks.visible, true))
+      // Equal order numbers fall back to the enum's order.
+      .orderBy(asc(s.socialLinks.order), asc(s.socialLinks.platform))
+  );
 }
 
 export function listSyllabus(db: Db, cohortId: string) {

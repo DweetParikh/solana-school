@@ -6,6 +6,7 @@ const tones = {
   warn: "border-yellow text-yellow",
   attention: "border-orange text-orange",
   good: "border-green text-green",
+  failed: "border-brand-charge text-brand-charge",
 };
 
 const statuses = {
@@ -27,7 +28,7 @@ const statuses = {
   uploading: ["Uploading", "info"],
   minting: ["Minting", "warn"],
   minted: ["Minted", "good"],
-  failed: ["Failed", "attention"],
+  failed: ["Failed", "failed"],
   // attendance
   present: ["Present", "good"],
   absent: ["Absent", "attention"],

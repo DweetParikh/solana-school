@@ -5,12 +5,15 @@ import { cn } from "@/lib/utils";
 export function DisplayHeadline({
   text,
   highlight,
+  highlightStyle = "green",
   size = "hero",
   as: Heading = "h1",
   className,
 }: {
   text: string;
   highlight?: string;
+  /** "gradient" is for at most one headline on a page. */
+  highlightStyle?: "green" | "gradient";
   size?: "hero" | "page";
   as?: "h1" | "h2" | "p";
   className?: string;
@@ -28,7 +31,18 @@ export function DisplayHeadline({
         return (
           <span key={i} className="block">
             {before}
-            {match && <em className="text-green not-italic">{match}</em>}
+            {match && (
+              <em
+                className={cn(
+                  "not-italic",
+                  highlightStyle === "gradient"
+                    ? "bg-sol-gradient bg-clip-text text-transparent"
+                    : "text-green",
+                )}
+              >
+                {match}
+              </em>
+            )}
             {after}{" "}
           </span>
         );

@@ -39,7 +39,7 @@ describe("migrations and seed", () => {
       syllabus: 8,
       team: 4,
       faqs: 8,
-      social: 4,
+      social: 5,
       reviews: 6,
       badges: 5,
     });

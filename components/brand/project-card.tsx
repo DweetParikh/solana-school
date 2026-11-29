@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { borderAccent, cycle, REVIEW_BORDERS, TILTS, type Accent } from "@/lib/palette";
+import { borderAccent, CARD_COLORS, cycle, TILTS, type Accent } from "@/lib/palette";
 import { cn } from "@/lib/utils";
 
 export type Placement = "winner_1" | "winner_2" | "winner_3" | "honorable_mention" | "none";
@@ -29,7 +29,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
     <article
       className={cn(
         "flex h-full flex-col rounded-[20px] border-[3px] bg-bg-raised p-6 shadow-card",
-        borderAccent[place?.color ?? cycle(REVIEW_BORDERS, index)],
+        borderAccent[place?.color ?? cycle(CARD_COLORS, index)],
         cycle(TILTS, index),
       )}
     >

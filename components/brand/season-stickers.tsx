@@ -1,21 +1,25 @@
-import type { Season } from "@/lib/palette";
+import { cycle, type Season } from "@/lib/palette";
 import { cn } from "@/lib/utils";
 import {
+  BlossomSticker,
   ClassBlob,
   CodeSnippet,
   FlakeSticker,
   LeafSticker,
   OrbSticker,
-  SparkSticker,
+  SproutSticker,
   SquiggleSticker,
+  SunSticker,
   VolumeSticker,
+  WaveSticker,
 } from "./stickers";
 
-const seasonal: Record<Season, typeof LeafSticker> = {
-  fall: LeafSticker,
-  winter: FlakeSticker,
-  spring: SparkSticker,
-  summer: SparkSticker,
+/** The seasons with two kinds of sticker alternate between them. */
+const seasonal: Record<Season, (typeof LeafSticker)[]> = {
+  fall: [LeafSticker],
+  winter: [FlakeSticker],
+  spring: [BlossomSticker, SproutSticker],
+  summer: [SunSticker, WaveSticker],
 };
 
 /** [position and size classes, animation delay] */
@@ -45,7 +49,7 @@ export function SeasonStickers({
   label?: string;
   className?: string;
 }) {
-  const Sticker = seasonal[season];
+  const stickers = seasonal[season];
   const spots = variant === "hero" ? HERO_SPOTS : CORNER_SPOTS;
 
   return (
@@ -61,7 +65,7 @@ export function SeasonStickers({
       {variant === "hero" && (
         <>
           <SquiggleSticker className="absolute top-[2%] left-[2%] w-[46%] -rotate-8" />
-          <CodeSnippet className="absolute top-[2%] right-[2%] hidden text-[#8a8a8a] sm:block" />
+          <CodeSnippet className="absolute top-[2%] right-[2%] hidden text-dim sm:block" />
           {label && (
             <ClassBlob
               label={label}
@@ -72,13 +76,16 @@ export function SeasonStickers({
           <OrbSticker className="absolute right-[3%] bottom-[3%] scale-75 sm:scale-100" />
         </>
       )}
-      {spots.map(([position, delay]) => (
-        <Sticker
-          key={position}
-          className={`absolute animate-bob ${position}`}
-          style={{ animationDelay: delay }}
-        />
-      ))}
+      {spots.map(([position, delay], i) => {
+        const Sticker = cycle(stickers, i);
+        return (
+          <Sticker
+            key={position}
+            className={`absolute animate-bob ${position}`}
+            style={{ animationDelay: delay }}
+          />
+        );
+      })}
     </div>
   );
 }

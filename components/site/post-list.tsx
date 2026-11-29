@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { borderAccent, cycle, REVIEW_BORDERS } from "@/lib/palette";
+import { borderAccent, CARD_COLORS, cycle } from "@/lib/palette";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +17,7 @@ export function PostList({
           <article
             className={cn(
               "relative grid gap-2 rounded-[20px] border-[3px] bg-bg-raised p-6 shadow-card sm:grid-cols-[150px_1fr] sm:gap-6",
-              borderAccent[cycle(REVIEW_BORDERS, i)],
+              borderAccent[cycle(CARD_COLORS, i)],
             )}
           >
             <p className="font-mono text-[13px] tracking-[0.1em] text-yellow uppercase">

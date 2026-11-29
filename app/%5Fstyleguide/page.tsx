@@ -46,10 +46,12 @@ const navItems = [
   { label: "People", href: "/people" },
 ];
 
-const socialLinks = (["x", "linkedin", "discord", "instagram"] as const).map((platform) => ({
-  platform,
-  url: "https://example.com",
-}));
+const socialLinks = (["x", "youtube", "linkedin", "discord", "instagram"] as const).map(
+  (platform) => ({
+    platform,
+    url: "https://example.com",
+  }),
+);
 
 export default function Styleguide() {
   if (process.env.NODE_ENV === "production") notFound();
@@ -70,6 +72,21 @@ export default function Styleguide() {
             className="my-6"
           />
           <BrushHeading as="h3">The class in numbers</BrushHeading>
+          <DisplayHeadline
+            as="p"
+            size="page"
+            text="Leave shipping"
+            highlight="shipping"
+            highlightStyle="gradient"
+            className="mt-8"
+          />
+          <div className="mt-6 flex flex-wrap gap-5">
+            {(["fall", "winter", "spring", "summer"] as const).map((season) => (
+              <div key={season} data-season={season}>
+                <TagLabel>{season}</TagLabel>
+              </div>
+            ))}
+          </div>
         </Section>
 
         <Section title="PillButton">
@@ -78,6 +95,7 @@ export default function Styleguide() {
             <PillButton variant="secondary">Get updates on Discord</PillButton>
             <PillButton variant="cream">Explore Fall Class →</PillButton>
             <PillButton disabled>Applications opening soon</PillButton>
+            <PillButton variant="gradient">Special call to action</PillButton>
             <PillButton variant="black" size="sm">
               ↘ Apply now
             </PillButton>
@@ -110,14 +128,15 @@ export default function Styleguide() {
           </div>
         </Section>
 
-        <Section title="SeasonStickers · winter / fall">
+        <Section title="SeasonStickers · all four seasons">
           <div className="grid gap-8 lg:grid-cols-2">
             <SeasonStickers season="winter" label={"Solana School\nWinter Class"} />
             <SeasonStickers season="fall" label={"Solana School\nFall Class"} />
           </div>
-          <div className="mt-8 flex gap-10">
-            <SeasonStickers season="fall" variant="corner" />
-            <SeasonStickers season="winter" variant="corner" />
+          <div className="mt-8 flex flex-wrap gap-10">
+            {(["fall", "winter", "spring", "summer"] as const).map((season) => (
+              <SeasonStickers key={season} season={season} variant="corner" />
+            ))}
           </div>
         </Section>
 
@@ -277,7 +296,12 @@ export default function Styleguide() {
           </div>
         </Section>
       </main>
-      <SiteFooter socialLinks={socialLinks} discordUrl="https://example.com" />
+      <SiteFooter
+        year={2026}
+        classes={navItems.slice(0, 2)}
+        socialLinks={socialLinks}
+        discordUrl="https://example.com"
+      />
     </>
   );
 }

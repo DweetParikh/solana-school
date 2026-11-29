@@ -11,7 +11,7 @@ export function Marquee({ phrases, className }: { phrases: string[]; className?:
   return (
     <div
       className={cn(
-        "overflow-hidden border-y-2 border-line bg-bg-deep whitespace-nowrap",
+        "overflow-hidden border-y-2 border-season bg-bg-deep whitespace-nowrap",
         className,
       )}
     >

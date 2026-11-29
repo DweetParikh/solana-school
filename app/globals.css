@@ -133,6 +133,31 @@
   --color-neon-purple: var(--sol-purple);
 }
 
+/* Seasonal accents (UI_PROMPT §2.6), set by `data-season` on a class's pages. */
+[data-season="fall"] {
+  --season: var(--coral);
+  --season-light: var(--coral-light);
+}
+[data-season="winter"] {
+  --season: var(--tide);
+  --season-light: var(--tide-light);
+}
+[data-season="spring"] {
+  --season: var(--charge);
+  --season-light: var(--charge-light);
+}
+[data-season="summer"] {
+  --season: var(--beach);
+  --season-light: var(--beach-light);
+}
+/* The season's tint, or the usual colour where there's no season. */
+@utility bg-tag {
+  background-color: var(--season-light, var(--beach-light));
+}
+@utility border-season {
+  border-color: var(--season, var(--border));
+}
+
 @utility bg-sol-gradient {
   background-image: var(--sol-gradient);
 }
@@ -158,6 +183,7 @@
   --font-mono: var(--font-diatype-mono), ui-monospace, monospace;
 
   --shadow-hard: 3px 3px 0 #000;
+  --shadow-hard-pill: 4px 4px 0 #000;
   --shadow-hard-lg: 5px 5px 0 #000;
   --shadow-card: 6px 6px 0 #0a0a0a;
 

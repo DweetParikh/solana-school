@@ -1,20 +1,13 @@
-import {
-  borderAccent,
-  cycle,
-  STAT_BORDERS,
-  STAT_NUMBERS,
-  textAccent,
-  TILTS,
-  type Accent,
-} from "@/lib/palette";
+import { borderAccent, CARD_COLORS, cycle, textAccent, TILTS, type Accent } from "@/lib/palette";
 import { cn } from "@/lib/utils";
 
 export function StatCard({
   value,
   label,
   index = 0,
-  border = cycle(STAT_BORDERS, index),
-  color = cycle(STAT_NUMBERS, index),
+  color = cycle(CARD_COLORS, index),
+  // The number is shown in the border's colour.
+  border = color,
   className,
 }: {
   value: string;

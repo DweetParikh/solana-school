@@ -25,14 +25,16 @@ export async function Showcase({
 
   return (
     <>
-      <PageHero
-        tag={cohort.hero.tag}
-        headline={cohort.hero.headline}
-        highlight={cohort.hero.highlight}
-        subtext={formatSchedule(cohort)}
-        aside={<SeasonStickers season={cohort.theme.season} variant="corner" />}
-      />
-      <Marquee phrases={cohort.marqueePhrases} />
+      <div data-season={cohort.theme.season}>
+        <PageHero
+          tag={cohort.hero.tag}
+          headline={cohort.hero.headline}
+          highlight={cohort.hero.highlight}
+          subtext={formatSchedule(cohort)}
+          aside={<SeasonStickers season={cohort.theme.season} variant="corner" />}
+        />
+        <Marquee phrases={cohort.marqueePhrases} />
+      </div>
 
       {cohort.stats.length > 0 && (
         <Section title={statsHeading}>

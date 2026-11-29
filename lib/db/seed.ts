@@ -201,6 +201,7 @@ export async function seedDatabase(db: SeedDb, { discordUrl }: { discordUrl: str
 
     const socials = [
       { platform: "x", url: "https://x.com/" },
+      { platform: "youtube", url: "https://www.youtube.com/" },
       { platform: "linkedin", url: "https://www.linkedin.com/" },
       { platform: "discord", url: discordUrl },
       { platform: "instagram", url: "https://www.instagram.com/" },

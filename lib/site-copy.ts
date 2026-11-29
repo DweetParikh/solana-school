@@ -64,11 +64,15 @@ export const siteCopySchema = z.object({
   peopleHighlight: text("class"),
   footerHeading: text("Come curious.\nLeave shipping."),
   footerText: text("Questions any time on Discord · see you in class!"),
+  footerTagline: text("Hands-on Solana developer classes by Solana Foundation."),
 });
 
 export type SiteCopy = z.infer<typeof siteCopySchema>;
 
 export const defaultSiteCopy: SiteCopy = siteCopySchema.parse({});
+
+/** The label after the logo. Never set means the default; saved empty means hidden. */
+export const headerSublabel = (value: unknown) => (typeof value === "string" ? value : "SCHOOL");
 
 /** A bad edit to one field falls back to that field's default instead of breaking pages. */
 export function parseSiteCopy(value: unknown): SiteCopy {

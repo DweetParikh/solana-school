@@ -1,6 +1,8 @@
 /** UI_PROMPT §2: the palette matches the brand values, and text colours stay readable. */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { AVATAR_RINGS, CARD_COLORS, MARQUEE_COLORS } from "../lib/palette";
 import { contrast, mix, parseTokens } from "../lib/tokens";
 
 const css = readFileSync("app/globals.css", "utf8");
@@ -45,6 +47,28 @@ describe("brand tokens", () => {
   });
 });
 
+describe("colours come from tokens", () => {
+  const files = ["app", "components"].flatMap((folder) =>
+    readdirSync(folder, { recursive: true, encoding: "utf8" })
+      .filter((file) => /\.tsx?$/.test(file))
+      .map((file) => path.join(folder, file)),
+  );
+
+  it("has no hex colours in any page or component", () => {
+    expect(files.length).toBeGreaterThan(80);
+    const offenders = files.filter((file) =>
+      /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b/i.test(readFileSync(file, "utf8")),
+    );
+    expect(offenders).toEqual([]);
+  });
+
+  it("rotates through the colours the brand sheet asks for", () => {
+    expect(CARD_COLORS).toEqual(["green", "purple", "tide", "orange", "yellow", "charge"]);
+    expect(AVATAR_RINGS).toEqual(["purple", "green", "yellow"]);
+    expect(MARQUEE_COLORS).toEqual(["green", "purple-light", "yellow", "orange", "tide"]);
+  });
+});
+
 describe("contrast (WCAG AA, 4.5:1)", () => {
   const surfaces = ["--bg", "--bg-raised", "--bg-sunken"];
   const text = [
@@ -54,7 +78,9 @@ describe("contrast (WCAG AA, 4.5:1)", () => {
     "--sol-purple-light",
     "--beach-light",
     "--coral",
+    "--tide",
     "--tide-light",
+    "--charge",
   ];
 
   it.each(text)("%s is readable on every surface", (name) => {

@@ -43,6 +43,13 @@
       "when": 1795806399318,
       "tag": "0005_backfill_attendance_points",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795976589197,
+      "tag": "0006_furry_nightshade",
+      "breakpoints": true
     }
   ]
 }

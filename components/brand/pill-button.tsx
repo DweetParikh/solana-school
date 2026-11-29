@@ -10,6 +10,8 @@ export const pillStyles = cva(
         primary: "border-transparent bg-green text-ink shadow-hard",
         secondary: "border-cream bg-transparent text-cream shadow-hard",
         cream: "border-transparent bg-cream text-bg-deep shadow-hard",
+        /** For special calls to action only. */
+        gradient: "border-transparent bg-sol-gradient text-ink shadow-hard",
         black:
           "border-transparent bg-black font-mono text-xs font-medium tracking-[0.08em] text-white uppercase",
       },
@@ -20,8 +22,9 @@ export const pillStyles = cva(
       },
     },
     compoundVariants: [
+      { variant: "primary", disabled: false, class: "hover:bg-green-alt active:bg-green-alt" },
       {
-        variant: ["primary", "secondary", "cream"],
+        variant: ["primary", "secondary", "cream", "gradient"],
         disabled: false,
         class: "hover:shadow-hard-lg",
       },

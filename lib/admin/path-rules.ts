@@ -7,10 +7,12 @@ const TAKEN = [
   "faq",
   "login",
   "people",
+  "privacy",
   "reviews",
   "schedule",
   "settings",
   "syllabus",
+  "terms",
   "updates",
   "waitlist",
 ];

@@ -35,8 +35,10 @@ export default async function Home() {
 
   return (
     <>
-      <CohortHero cohort={next} />
-      <Marquee phrases={next.marqueePhrases} />
+      <div data-season={next.theme.season}>
+        <CohortHero cohort={next} />
+        <Marquee phrases={next.marqueePhrases} />
+      </div>
 
       <Section title={copy.updatesHeading}>
         {posts.length > 0 ? (

@@ -2,7 +2,7 @@
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { cohortTheme } from "../../content-types";
-import { parseSiteCopy, siteCopySchema, type SiteCopy } from "../../site-copy";
+import { headerSublabel, parseSiteCopy, siteCopySchema, type SiteCopy } from "../../site-copy";
 import * as s from "../../db/schema";
 import type { Db } from "../../db/queries/public";
 import { joinColumns, splitColumns, toDateTimeInput, type Field } from "../fields";
@@ -274,6 +274,7 @@ const homepageSchema = z.object({
   nextCohort: uuid,
   currentCohort: uuid,
   flow: flowLines,
+  headerSublabel: text(20),
   ...(Object.fromEntries(copyKeys.map((key) => [key, text(500)])) as Record<
     CopyKey,
     ReturnType<typeof text>
@@ -284,7 +285,11 @@ async function readSettings(db: Db) {
   const rows = await db.select().from(s.siteSettings);
   const get = (key: string) => rows.find((row) => row.key === key)?.value;
   const pointers = (get("cohort_pointers") ?? {}) as { next?: string; current?: string };
-  return { pointers, copy: parseSiteCopy(get("site_copy")) };
+  return {
+    pointers,
+    copy: parseSiteCopy(get("site_copy")),
+    sublabel: headerSublabel(get("header_sublabel")),
+  };
 }
 
 async function writeSetting(db: Db, key: string, value: unknown) {
@@ -319,6 +324,9 @@ export const homepage = defineResource({
         options: cohortList,
         required: true,
       },
+      field("headerSublabel", "Label after the header logo", "text", {
+        help: "Leave empty to hide it.",
+      }),
       field("flow", "How class works: steps", "lines", {
         help: 'One step per line, as "title | when | description", plus an optional pill.',
       }),
@@ -335,17 +343,18 @@ export const homepage = defineResource({
   schema: homepageSchema,
   list: async () => [{ id: "main", title: "Homepage & copy" }],
   load: async (db) => {
-    const { pointers, copy } = await readSettings(db);
+    const { pointers, copy, sublabel } = await readSettings(db);
     const rows = await db.select({ id: s.cohorts.id, slug: s.cohorts.slug }).from(s.cohorts);
     const idFor = (slugValue?: string) => rows.find((row) => row.slug === slugValue)?.id ?? "";
     return {
       nextCohort: idFor(pointers.next),
       currentCohort: idFor(pointers.current),
+      headerSublabel: sublabel,
       flow: copy.flow.map((f) => joinColumns(f.title, f.when, f.description, f.pill)).join("\n"),
       ...Object.fromEntries(copyKeys.map((key) => [key, copy[key]])),
     };
   },
-  save: async (db, _, { nextCohort, currentCohort, ...copy }) => {
+  save: async (db, _, { nextCohort, currentCohort, headerSublabel: label, ...copy }) => {
     const rows = await db.select({ id: s.cohorts.id, slug: s.cohorts.slug }).from(s.cohorts);
     const slugFor = (id: string) => {
       const row = rows.find((cohort) => cohort.id === id);
@@ -356,6 +365,8 @@ export const homepage = defineResource({
       next: slugFor(nextCohort),
       current: slugFor(currentCohort),
     });
+    // Saved even when empty, which is how the label is hidden.
+    await writeSetting(db, "header_sublabel", label);
     // Blank fields are left out, so the built-in text applies.
     const filled = Object.entries(copy).filter(([, value]) => value.length > 0);
     await writeSetting(db, "site_copy", Object.fromEntries(filled));

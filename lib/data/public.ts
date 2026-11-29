@@ -22,7 +22,7 @@ export async function getSite() {
   "use cache";
   contentCache();
   const db = getDb();
-  const [rows, { pointers, copy }, socialLinks] = await Promise.all([
+  const [rows, { pointers, copy, sublabel }, socialLinks] = await Promise.all([
     q.listCohorts(db),
     q.getSettings(db),
     q.listSocialLinks(db),
@@ -48,7 +48,10 @@ export async function getSite() {
     cohorts.find((c) => c.status === "completed") ??
     next;
 
-  return { cohorts, next, current, copy, socialLinks };
+  // Worked out inside the cache: a page can't read the clock while prerendering.
+  const year = now.getUTCFullYear();
+
+  return { cohorts, next, current, copy, sublabel, year, socialLinks };
 }
 
 export type SiteData = Awaited<ReturnType<typeof getSite>>;

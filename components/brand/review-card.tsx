@@ -1,11 +1,4 @@
-import {
-  AVATAR_RINGS,
-  borderAccent,
-  cycle,
-  REVIEW_BORDERS,
-  TILTS,
-  type Accent,
-} from "@/lib/palette";
+import { AVATAR_RINGS, borderAccent, CARD_COLORS, cycle, TILTS, type Accent } from "@/lib/palette";
 import { cn } from "@/lib/utils";
 import { Avatar } from "./avatar";
 
@@ -31,7 +24,7 @@ export function ReviewCard({
     <figure
       className={cn(
         "rounded-[20px] border-2 bg-bg-raised p-7 shadow-card",
-        borderAccent[review.borderColor ?? cycle(REVIEW_BORDERS, index)],
+        borderAccent[review.borderColor ?? cycle(CARD_COLORS, index)],
         cycle(TILTS, index),
         className,
       )}

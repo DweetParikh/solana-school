@@ -8,7 +8,11 @@ import type { NavItem } from "@/lib/nav";
 import { safeUrl } from "@/lib/urls";
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-  const { cohorts, next, copy, socialLinks } = await getSite();
+  const { cohorts, next, current, copy, sublabel, year, socialLinks } = await getSite();
+  // The footer lists the upcoming class and the current one, once if they're the same.
+  const footerClasses = [...new Set([next, current])].flatMap((cohort) =>
+    cohort ? [{ label: cohort.name, href: `/class/${cohort.slug}` }] : [],
+  );
 
   const cohortTabs: NavItem[] = cohorts
     .filter((cohort) => cohort.featuredInNav)
@@ -31,6 +35,7 @@ export default async function PublicLayout({ children }: { children: React.React
         Skip to content
       </a>
       <SiteHeader
+        sublabel={sublabel}
         items={[
           ...cohortTabs,
           { label: "Reviews", href: "/reviews" },
@@ -50,6 +55,9 @@ export default async function PublicLayout({ children }: { children: React.React
       <SiteFooter
         socialLinks={socialLinks.filter((link) => safeUrl(link.url))}
         discordUrl={env.NEXT_PUBLIC_DISCORD_INVITE_URL}
+        year={year}
+        classes={footerClasses}
+        tagline={copy.footerTagline}
         heading={copy.footerHeading}
         text={copy.footerText}
       />

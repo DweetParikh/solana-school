@@ -1,7 +1,6 @@
 /** Docs-style admin layout (SPEC §5.4, §11.6). Hiding links is convenience, not security. */
 import Link from "next/link";
 import { DocsSidebar, type DocsSection } from "@/components/brand/docs-sidebar";
-import { LogoMark } from "@/components/brand/logo-mark";
 import { resources } from "@/lib/admin/resources";
 import { staffHref } from "@/lib/admin/href";
 import { signOutAction } from "@/lib/auth/actions";
@@ -64,7 +63,8 @@ export function AdminShell({
     <div className="flex min-h-dvh flex-col">
       <header className="flex flex-wrap items-center gap-4 border-b border-border-subtle px-5 py-3">
         <span className="flex items-center gap-2 font-mono text-[13px] font-semibold tracking-[0.16em] text-green">
-          <LogoMark className="size-6" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- a tiny static SVG */}
+          <img src="/brand/solana-mark.svg" alt="" width={24} height={22} />
           STAFF
         </span>
         <span className="ml-auto text-sm text-muted">

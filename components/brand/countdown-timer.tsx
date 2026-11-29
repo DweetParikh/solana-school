@@ -26,11 +26,15 @@ export function CountdownTimer({ target, label }: { target: string; label: strin
   return (
     <div>
       <p className="mb-3 font-mono text-xs tracking-[0.2em] text-muted uppercase">{label}</p>
-      <div role="timer" aria-label={label} className="flex flex-wrap gap-3">
+      <div
+        role="timer"
+        aria-label={label}
+        className="grid max-w-[360px] grid-cols-4 gap-2 sm:flex sm:max-w-none sm:gap-3"
+      >
         {units.map(([value, unit]) => (
           <div
             key={unit}
-            className="min-w-[78px] rounded-[14px] border-2 border-line bg-bg-raised px-4 py-2.5 text-center"
+            className="rounded-[14px] border-2 border-border-subtle bg-bg-raised px-1 py-2.5 text-center sm:min-w-[78px] sm:px-4"
           >
             <b className="block font-display text-[34px] leading-tight text-yellow tabular-nums">
               {value === undefined ? "--" : String(value).padStart(2, "0")}

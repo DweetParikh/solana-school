@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { AVATAR_RINGS, cycle } from "@/lib/palette";
+import { AVATAR_RINGS, borderAccent, CARD_COLORS, cycle } from "@/lib/palette";
+import { cn } from "@/lib/utils";
 import { Avatar } from "./avatar";
 
 export type Alumnus = {
@@ -16,7 +17,10 @@ export function AlumniCard({ alumnus, index = 0 }: { alumnus: Alumnus; index?: n
   return (
     <Link
       href={`/people/${alumnus.handle}`}
-      className="flex h-full gap-3.5 rounded-2xl border-2 border-line bg-bg-raised p-4 transition-colors hover:border-green"
+      className={cn(
+        "flex h-full gap-3.5 rounded-2xl border-2 bg-bg-raised p-4 shadow-card transition-[translate] hover:-translate-y-0.5",
+        borderAccent[cycle(CARD_COLORS, index)],
+      )}
     >
       <Avatar name={alumnus.name} src={alumnus.photoUrl} ring={cycle(AVATAR_RINGS, index)} />
       <span className="min-w-0">

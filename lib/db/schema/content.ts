@@ -32,7 +32,13 @@ export const mintStatus = pgEnum("mint_status", [
 ]);
 export const postStatus = pgEnum("post_status", ["draft", "scheduled", "published"]);
 export const teamGroup = pgEnum("team_group", ["host", "ta", "mentor", "guest"]);
-export const socialPlatform = pgEnum("social_platform", ["x", "linkedin", "discord", "instagram"]);
+export const socialPlatform = pgEnum("social_platform", [
+  "x",
+  "youtube",
+  "linkedin",
+  "discord",
+  "instagram",
+]);
 export const accentColor = pgEnum("accent_color", ["cream", "green", "yellow", "orange", "purple"]);
 export const placement = pgEnum("placement", [
   "winner_1",

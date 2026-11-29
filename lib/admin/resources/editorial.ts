@@ -223,7 +223,7 @@ export const faq = defineResource({
   },
 });
 
-const platforms = ["x", "linkedin", "discord", "instagram"] as const;
+const platforms = ["x", "youtube", "linkedin", "discord", "instagram"] as const;
 
 export const social = defineResource({
   key: "social",
