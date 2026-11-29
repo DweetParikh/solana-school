@@ -30,6 +30,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# Licensed fonts (see app/fonts/README.md), and the folder the brand assets came in
+/app/fonts/*.otf
+/solana-school-ui-update/
+
 # env files (can opt-in for committing if needed)
 .env*
 

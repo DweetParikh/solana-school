@@ -16,7 +16,7 @@ export function BrushHeading({
     <div className={cn("brush", className)}>
       <Heading
         className={cn(
-          "font-display leading-[1.02] tracking-[0.01em] text-white uppercase [text-shadow:3px_3px_0_rgb(0_0_0/0.28)]",
+          "font-poster leading-[1.02] tracking-[0.01em] text-ink uppercase",
           size === "sm" && "text-2xl",
           size === "md" && "text-[clamp(2.1rem,5vw,3.6rem)]",
           size === "lg" && "text-[clamp(2.4rem,6.4vw,5.25rem)]",

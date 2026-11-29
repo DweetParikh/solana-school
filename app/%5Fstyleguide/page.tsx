@@ -24,23 +24,9 @@ import { TaskCard } from "@/components/brand/task-card";
 import { TeamCard } from "@/components/brand/team-card";
 import { WaitlistForm } from "@/components/brand/waitlist-form";
 import { demoWaitlist } from "./actions";
+import { Foundations } from "./foundations";
 
 export const metadata: Metadata = { title: "Styleguide", robots: { index: false } };
-
-const swatches = [
-  ["bg", "bg-bg"],
-  ["bg-raised", "bg-bg-raised"],
-  ["line", "bg-line"],
-  ["cream", "bg-cream"],
-  ["muted", "bg-muted"],
-  ["green", "bg-green"],
-  ["green-dark", "bg-green-dark"],
-  ["yellow", "bg-yellow"],
-  ["orange", "bg-orange"],
-  ["purple", "bg-purple"],
-  ["ice", "bg-ice"],
-  ["solana gradient", "bg-linear-to-r from-[#9945FF] to-[#14F195]"],
-];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -72,18 +58,9 @@ export default function Styleguide() {
     <>
       <SiteHeader items={navItems} discordUrl="https://example.com" />
       <main className="flex-1">
-        <Section title="Colour tokens">
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
-            {swatches.map(([name, className]) => (
-              <li key={name}>
-                <div className={`h-16 rounded-lg border border-line ${className}`} />
-                <p className="mt-1 font-mono text-xs text-muted">{name}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
+        <Foundations />
 
-        <Section title="Type · TagLabel · DisplayHeadline · BrushHeading">
+        <Section title="TagLabel · DisplayHeadline · BrushHeading">
           <TagLabel>Solana School · Fall Class · Showcase</TagLabel>
           <DisplayHeadline
             as="p"
@@ -92,10 +69,6 @@ export default function Styleguide() {
             highlight="winners"
             className="my-6"
           />
-          <p className="max-w-xl text-xl text-muted">Body copy in Archivo, 16–20px, muted.</p>
-          <p className="mt-3 mb-8 font-mono text-xs tracking-[0.2em] text-green uppercase">
-            Mono label · IBM Plex Mono
-          </p>
           <BrushHeading as="h3">The class in numbers</BrushHeading>
         </Section>
 

@@ -67,7 +67,7 @@ async function Board({ searchParams }: Pick<PageProps<"/dashboard/leaderboard">,
                     <td className="p-3 font-display text-2xl">{row.rank}</td>
                     <td className="p-3 font-bold">
                       {row.name}
-                      {row.isMe && <span className="text-purple"> (you)</span>}
+                      {row.isMe && <span className="text-purple-light"> (you)</span>}
                     </td>
                     <td className="p-3 text-sm text-muted">{row.badges.join(", ") || "—"}</td>
                     <td className="p-3 text-right font-mono">{row.points}</td>

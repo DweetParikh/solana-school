@@ -18,7 +18,7 @@ export function DisplayHeadline({
   return (
     <Heading
       className={cn(
-        "font-display leading-[0.93] text-cream uppercase",
+        "font-poster leading-[0.93] text-cream uppercase",
         size === "hero" ? "text-[clamp(3.5rem,9.6vw,8rem)]" : "text-[clamp(3.1rem,8vw,6.5rem)]",
         className,
       )}

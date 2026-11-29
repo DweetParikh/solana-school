@@ -64,7 +64,9 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
           </li>
         ))}
         {project.colosseum && (
-          <li className="font-mono text-xs tracking-[0.08em] text-purple uppercase">→ Colosseum</li>
+          <li className="font-mono text-xs tracking-[0.08em] text-purple-light uppercase">
+            → Colosseum
+          </li>
         )}
       </ul>
     </article>

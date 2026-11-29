@@ -15,7 +15,9 @@ the design references are in `docs/deisgn/`.
 | 8. Schedule and attendance                | Built: sessions, local times, gated Join Meet, check-in, TA marks and calendar feeds. Tested automatically.                                                                        |
 | 9. Assignments                            | Built: assignment pages, GitHub webhooks, matching, review queue, approve and request changes, feedback and points. Tested against a fake GitHub; not yet with a real GitHub App.  |
 | 10. Student area                          | Built: dashboard with progress and certificate checklist, materials, office hours, leaderboard, Demo Day projects, alumni profiles, reviews, and graduation. Tested automatically. |
-| 11–14                                     | Not started.                                                                                                                                                                       |
+| 11. Certificates and badges               | Skipped for now: no certificate minting, certificate page or badge awarding.                                                                                                       |
+| 12. Discord                               | Skipped for now: no account connection, role sync or announcement posting.                                                                                                         |
+| 13–14                                     | Not started.                                                                                                                                                                       |
 
 ## Sign-in
 
@@ -287,7 +289,8 @@ place in the class, then use a link that expires after a minute. Files can be 4 
 - An approval can't be undone from the site.
 - Without Inngest, a failed GitHub event isn't retried automatically: use **Retry unprocessed
   events** on the Pull requests page.
-- Accepting an applicant doesn't change their Discord role yet. Role sync arrives in phase 12.
+- Discord roles aren't managed by the site (phase 12 was skipped), so staff assign them by hand.
+  A class's Discord role ID setting has no effect.
 - Without Upstash credentials, rate limits are kept per server instance. Set them in production.
 - An unknown class, update or profile shows "not found" with `noindex`, but status 200,
   because the page has already started streaming.
@@ -295,6 +298,7 @@ place in the class, then use a link that expires after a minute. Files can be 4 
 ## Setup
 
 Requires Node 20.9 or later and pnpm (`npm i -g pnpm`).
+The licensed brand fonts aren't in git: put them in `app/fonts/` first (see its README).
 
 ```sh
 pnpm install

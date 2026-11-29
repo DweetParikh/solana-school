@@ -33,7 +33,7 @@ export function DocsSidebar({
                   className={cn(
                     "block rounded-lg px-4 py-2 text-[15px]",
                     item.href === activeHref
-                      ? "bg-purple/15 text-[#c4a7ff]"
+                      ? "bg-purple-dark text-purple-light"
                       : "text-muted hover:bg-bg-raised hover:text-cream",
                   )}
                 >

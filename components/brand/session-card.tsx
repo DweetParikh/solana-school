@@ -54,7 +54,7 @@ export function SessionCard({
         <p className="font-mono text-[11px] tracking-[0.15em] text-muted uppercase">
           Week {week}
           {isDemoDay && <span className="text-yellow"> · Demo Day</span>}
-          {isNext && <span className="text-purple"> · Next session</span>}
+          {isNext && <span className="text-purple-light"> · Next session</span>}
         </p>
         <h3 className="mt-1 text-lg font-bold">{title}</h3>
         <p className="mt-1 text-sm text-muted">

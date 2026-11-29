@@ -32,7 +32,7 @@ export function CountdownTimer({ target, label }: { target: string; label: strin
             key={unit}
             className="min-w-[78px] rounded-[14px] border-2 border-line bg-bg-raised px-4 py-2.5 text-center"
           >
-            <b className="block font-display text-[34px] leading-tight font-normal text-yellow tabular-nums">
+            <b className="block font-display text-[34px] leading-tight text-yellow tabular-nums">
               {value === undefined ? "--" : String(value).padStart(2, "0")}
             </b>
             <span className="font-mono text-[10.5px] tracking-[0.16em] text-muted uppercase">

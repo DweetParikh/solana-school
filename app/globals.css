@@ -1,30 +1,161 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Design tokens (SPEC §11.2). Values come from docs/deisgn/solana-school-site.html. */
-@theme {
-  --color-bg: #1b1b1b;
-  --color-bg-deep: #151515;
-  --color-bg-raised: #232323;
-  --color-border-subtle: #2e2e2e;
-  --color-line: #3a3a3a;
-  --color-cream: #f4f1ea;
-  --color-muted: #b9b6ae;
-  /* Lightened from the mockup's #77746d so small text passes WCAG AA. */
-  --color-dim: #93908a;
-  --color-green: #2fd38f;
-  --color-green-dark: #1f7a57;
-  --color-yellow: #f3c32c;
-  --color-orange: #d9763a;
-  --color-purple: #9b6bff;
-  --color-ice: #9cc8ff;
-  --color-ink: #0e1a14;
-  --color-neon-green: #14f195;
-  --color-neon-purple: #ab66ff;
+/*
+ * Colour tokens: the official Solana brand palette (UI_PROMPT §2). This block is the
+ * only place a brand colour is written down. The styleguide and a test both read it.
+ */
+:root {
+  /* Primary */
+  --sol-green: #14f195;
+  --sol-green-alt: #00d18c;
+  --sol-green-light: #89f8ca;
+  --sol-green-dark: #0a794b;
+  --sol-purple: #9945ff;
+  --sol-purple-light: #c5a5f9;
+  --sol-purple-dark: #46287b;
 
-  --font-display: var(--font-anton), Impact, sans-serif;
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  /* Extended: base, light, dark */
+  --salt: #8fcbc2;
+  --salt-light: #c7e5e0;
+  --salt-dark: #486661;
+  --tide: #00daff;
+  --tide-light: #80ecff;
+  --tide-dark: #006d80;
+  --sky: #0075ff;
+  --sky-light: #80baff;
+  --sky-dark: #003b80;
+  --dawn: #b6b0ff;
+  --dawn-light: #dbd7ff;
+  --dawn-dark: #5b5880;
+  --charge: #ff40c0;
+  --charge-light: #ff9fdf;
+  --charge-dark: #802060;
+  --coral: #ff623a;
+  --coral-light: #ffb09d;
+  --coral-dark: #80311d;
+  --beach: #d0e300;
+  --beach-light: #e8f180;
+  --beach-dark: #687200;
+  --kelp: #59ff36;
+  --kelp-light: #acff9b;
+  --kelp-dark: #2d801b;
+
+  /* Web secondary set */
+  --web-pink: #eb54bc;
+  --web-light-purple: #b6b0ff;
+  --web-blue: #64a8f2;
+  --web-aqua: #80ecff;
+  --web-lime: #acff9b;
+  --web-yellow: #e8f180;
+  --web-orange: #ff754a;
+
+  /* Neutrals */
+  --bg: #0e0e10;
+  --bg-raised: #17171a;
+  --bg-sunken: #000000;
+  --border: #2a2a2f;
+  --text: #f5f3ee;
+  --text-muted: #a8a8b3;
+  --text-subtle: #6e6e7a;
+
+  /* Gradients: use sparingly */
+  --sol-gradient: linear-gradient(110deg, var(--sol-purple) 0%, var(--sol-green) 100%);
+  --grad-2: linear-gradient(90deg, var(--sol-green), var(--web-aqua), var(--web-blue));
+  --grad-3: linear-gradient(90deg, var(--tide), var(--web-blue), var(--sol-purple));
+  --grad-4: linear-gradient(90deg, var(--web-blue), var(--sol-purple), var(--web-pink));
+  --grad-5: linear-gradient(90deg, var(--sol-purple), var(--web-pink), var(--web-orange));
+}
+
+/* Tailwind names for the palette, e.g. `bg-brand-green` or `border-brand-coral`. */
+@theme static {
+  --color-brand-green: var(--sol-green);
+  --color-brand-green-alt: var(--sol-green-alt);
+  --color-brand-green-light: var(--sol-green-light);
+  --color-brand-green-dark: var(--sol-green-dark);
+  --color-brand-purple: var(--sol-purple);
+  --color-brand-purple-light: var(--sol-purple-light);
+  --color-brand-purple-dark: var(--sol-purple-dark);
+  --color-brand-salt: var(--salt);
+  --color-brand-salt-light: var(--salt-light);
+  --color-brand-salt-dark: var(--salt-dark);
+  --color-brand-tide: var(--tide);
+  --color-brand-tide-light: var(--tide-light);
+  --color-brand-tide-dark: var(--tide-dark);
+  --color-brand-sky: var(--sky);
+  --color-brand-sky-light: var(--sky-light);
+  --color-brand-sky-dark: var(--sky-dark);
+  --color-brand-dawn: var(--dawn);
+  --color-brand-dawn-light: var(--dawn-light);
+  --color-brand-dawn-dark: var(--dawn-dark);
+  --color-brand-charge: var(--charge);
+  --color-brand-charge-light: var(--charge-light);
+  --color-brand-charge-dark: var(--charge-dark);
+  --color-brand-coral: var(--coral);
+  --color-brand-coral-light: var(--coral-light);
+  --color-brand-coral-dark: var(--coral-dark);
+  --color-brand-beach: var(--beach);
+  --color-brand-beach-light: var(--beach-light);
+  --color-brand-beach-dark: var(--beach-dark);
+  --color-brand-kelp: var(--kelp);
+  --color-brand-kelp-light: var(--kelp-light);
+  --color-brand-kelp-dark: var(--kelp-dark);
+  --color-brand-pink: var(--web-pink);
+  --color-brand-blue: var(--web-blue);
+  --color-brand-aqua: var(--web-aqua);
+  --color-brand-lime: var(--web-lime);
+  --color-brand-orange: var(--web-orange);
+
+  /* The names components already use, pointed at the palette (UI_PROMPT §2.5). */
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-sunken);
+  --color-bg-raised: var(--bg-raised);
+  --color-border-subtle: var(--border);
+  /* A step brighter than --border, for the outlines of buttons and inputs. */
+  --color-line: color-mix(in srgb, var(--text) 17%, var(--bg));
+  --color-cream: var(--text);
+  --color-muted: var(--text-muted);
+  /* --text-subtle alone is too faint for small text (3.8:1), so it's lifted to pass AA. */
+  --color-dim: color-mix(in srgb, var(--text-muted) 55%, var(--text-subtle));
+  --color-green: var(--sol-green);
+  --color-green-alt: var(--sol-green-alt);
+  --color-green-dark: var(--sol-green-dark);
+  --color-yellow: var(--beach-light);
+  --color-orange: var(--coral);
+  /* For fills and borders. Small purple text uses `purple-light`, which passes AA. */
+  --color-purple: var(--sol-purple);
+  --color-purple-light: var(--sol-purple-light);
+  --color-purple-dark: var(--sol-purple-dark);
+  --color-ice: var(--tide-light);
+  /* Text on green and yellow fills. */
+  --color-ink: var(--bg);
+  --color-neon-green: var(--sol-green);
+  --color-neon-purple: var(--sol-purple);
+}
+
+@utility bg-sol-gradient {
+  background-image: var(--sol-gradient);
+}
+@utility bg-grad-2 {
+  background-image: var(--grad-2);
+}
+@utility bg-grad-3 {
+  background-image: var(--grad-3);
+}
+@utility bg-grad-4 {
+  background-image: var(--grad-4);
+}
+@utility bg-grad-5 {
+  background-image: var(--grad-5);
+}
+
+@theme {
+  /* Roles (UI_PROMPT §3). The families themselves are loaded in app/fonts. */
+  --font-poster: var(--font-anton), Impact, sans-serif;
+  --font-display: var(--font-diatype), system-ui, sans-serif;
+  --font-body: var(--font-diatype), system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-diatype-mono), ui-monospace, monospace;
 
   --shadow-hard: 3px 3px 0 #000;
   --shadow-hard-lg: 5px 5px 0 #000;
@@ -77,15 +208,22 @@
   body {
     background-color: var(--color-bg);
     /* Site-wide dot grid */
-    background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
-    background-size: 22px 22px;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--text) 5%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
     color: var(--color-cream);
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     line-height: 1.5;
     overflow-x: clip;
   }
   * {
     border-color: var(--color-line);
+  }
+  /* The brand sans has no display cut, so headings get their weight from Bold. */
+  .font-display {
+    font-weight: 700;
   }
   :focus-visible {
     outline: 2px solid var(--color-cream);
@@ -101,23 +239,31 @@
   }
 }
 
-/* BrushHeading: green paint blob with an offset dark-green outline */
+/* BrushHeading: green paint blob with an offset dark-green outline behind it */
 .brush {
   position: relative;
   display: inline-block;
   isolation: isolate;
-  padding: 0.28em 1em 0.24em;
-  background: var(--color-green);
-  border-radius: 58% 42% 52% 48% / 62% 54% 46% 38%;
+  /* Grows with the heading, so every letter stays on the green: the text is dark. */
+  padding: 0.3rem clamp(1.4rem, 3.6vw, 3.25rem);
   transform: rotate(-1.6deg);
 }
+.brush::before,
 .brush::after {
   content: "";
   position: absolute;
-  inset: 10px -16px -14px 12px;
-  border: 3px solid var(--color-green-dark);
-  border-radius: 46% 54% 48% 52% / 56% 38% 62% 44%;
+}
+.brush::before {
+  inset: 0;
+  background: var(--color-green);
+  border-radius: 72px 52px 66px 58px / 60% 50% 52% 42%;
   z-index: -1;
+}
+.brush::after {
+  inset: 12px -14px -12px 14px;
+  border: 3px solid var(--color-green-dark);
+  border-radius: 54px 76px 58px 68px / 52% 40% 60% 46%;
+  z-index: -2;
 }
 
 @media (prefers-reduced-motion: reduce) {

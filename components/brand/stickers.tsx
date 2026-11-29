@@ -114,7 +114,7 @@ export function SquiggleSticker({ className = "", style }: StickerProps) {
 export function ClassBlob({ label, className = "" }: { label: string; className?: string }) {
   return (
     <div
-      className={`rounded-[54%_46%_50%_50%/60%_52%_48%_40%] bg-green px-5 py-11 text-center font-display text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.02] whitespace-pre-line text-white uppercase shadow-[10px_10px_0_rgb(31_122_87/0.55)] [text-shadow:3px_3px_0_rgb(0_0_0/0.22)] ${className}`}
+      className={`rounded-[54%_46%_50%_50%/60%_52%_48%_40%] bg-green px-5 py-11 text-center font-poster text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.02] whitespace-pre-line text-ink uppercase shadow-[10px_10px_0_var(--sol-green-dark)] ${className}`}
     >
       {label}
     </div>

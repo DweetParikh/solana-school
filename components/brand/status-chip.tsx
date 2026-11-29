@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 const tones = {
   neutral: "border-line text-muted",
-  info: "border-purple text-purple",
+  info: "border-purple text-purple-light",
   warn: "border-yellow text-yellow",
   attention: "border-orange text-orange",
   good: "border-green text-green",
